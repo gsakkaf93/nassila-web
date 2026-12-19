@@ -22,7 +22,7 @@ export default async function DownloadPage({ params }: Props) {
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     downloadUrl: release?.downloadUrl ?? RELEASES_LATEST,
     softwareVersion: release?.tagName ?? '1.1.2',
-    license: 'https://opensource.org/licenses/MIT',
+    license: `https://github.com/${GITHUB_REPO}/blob/main/LICENSE`,
   }
 
   return (
