@@ -1,3 +1,21 @@
+## [2.2.0] — 2026-12-19 · Sanad Arabic
+
+### Added
+
+- **Bilingual English & Arabic passage grounding (Sanad 7B).** `nassila-sanad-7b` is now the sole active Sanad tier, supporting full-text claim grounding in both English and Arabic. **`Q6_K`** (~7.4 GB) is the recommended default, **`Q5_K_M`** (~6.5 GB) is the safe 8 GB VRAM tier, **`Q4_K_M`** (~5.6 GB) is a compact fallback with reduced Arabic precision, and **`Q3_K_M`** and lower are excluded.
+- **`llama.cpp` desktop & server runner (`http://localhost:8080`).** Replaces legacy LM Studio and Ollama presets with `llama.cpp` (requires build `>= b13432`) alongside `vLLM`, `Cloud API`, and `Custom`. Saved legacy presets and `:1234` / `:11434` base URLs migrate automatically to `llama.cpp` on startup.
+
+### Fixed
+
+- **Arabic-Indic numeral parity.** Arabic-Indic (`٠–٩`) and Eastern Arabic-Indic (`۰–۹`) numerals are normalized before citation stripping and numeric checks, so Arabic bracketed citations like `[١]` and matching numbers (`8` vs `٨`) no longer trigger false contradictions.
+- **Thinking-trace cleanup & response budget.** Strips model thinking tags automatically before parsing structured grounding JSON and raises the completion budget for longer multi-claim passages.
+
+### Changed
+
+- **Arabic Sanad setup copy.** Audited and refined Arabic labels and guidance across the Sanad setup modal and Local models settings.
+
+[Full history on GitHub](https://github.com/jamalesam93/Nassila/blob/main/CHANGELOG.md)
+
 ## [2.1.2] — 2026-10-27 · Arabic localization & security hardening
 
 ### Added

@@ -28,9 +28,9 @@ section: docs.sectionReference
 
 | Problem | What to try |
 |---------|-------------|
-| Connection refused | Start LM Studio server or `ollama serve`; verify base URL port. |
-| Model not found | Match Nassila model field to loaded GGUF name or `ollama list`. |
-| Out of memory | Use a smaller quant (Q2_K / Q4_K_M); close other GPU workloads. |
+| Connection refused | Start the `llama.cpp` desktop app server (or `llama-server`); verify the base URL port (default `8080`). |
+| Model not found | Match the Nassila model field to the loaded GGUF model id exposed by `llama.cpp` (`/v1/models`). |
+| Out of memory | Use `Q5_K_M` (8 GB VRAM) or `Q4_K_M` (compact fallback; reduced Arabic precision); close other GPU workloads. |
 | Nonsense JSON / empty claims | Update to latest app release; retry audit; verify manually regardless. |
 
 See [Sanad setup](/docs/sanad-setup) for runner-specific steps.

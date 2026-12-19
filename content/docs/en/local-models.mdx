@@ -1,6 +1,6 @@
 ---
 title: Local models
-description: Sanad 9B checkpoint, GGUF quants, VRAM tiers, and Hugging Face downloads.
+description: Sanad 7B bilingual checkpoint, GGUF quants, VRAM tiers, and Hugging Face downloads.
 section: docs.sectionModelsRoadmap
 ---
 
@@ -11,28 +11,28 @@ Local models power **AI-assisted** passage checks. They do not replace L1/L2 reg
 </Callout>
 
 <Callout variant="info" title="App version ≠ Sanad checkpoint">
-**Nassila 2.1.2** (app installer) is separate from **Sanad 9B** (model checkpoint). **FT** = **full-text** checkpoint label — not your app semver. Current Hub tier: **FT-6 / v119**. Arabic scan weights (Indra, about 14 MB) are a different Settings download and are not this model.
+**Nassila 2.2.0** (app installer) is separate from **Sanad 7B** (model checkpoint). **FT** = **full-text** checkpoint label — not your app semver. Current Hub tier: **FT-7L / v131** (bilingual English & Arabic). Arabic scan weights (Indra, about 14 MB) are a different Settings download and are not this model.
 </Callout>
 
 ## Sanad model (sole tier)
 
 | Model ID | Checkpoint | Tier | VRAM (approx.) | Hugging Face |
 |------------|----------|------|----------------|--------------|
-| `nassila-sanad-9b` | **FT-6** | Sole tier (Qwen 3.5) — pick your quant | Q2_K ~3.6 GB → Q8_0 ~8.9 GB (+ MTP variants) | [nassila-sanad-9b](https://huggingface.co/QinEmPeRoR93/nassila-sanad-9b) |
+| `nassila-sanad-7b` | **FT-7L** | Sole tier (`Jais-3-7B`, EN + AR) — **`Q6_K` recommended default** | Q4_K_M ~5.6 GB → Q8_0 ~9.6 GB (`BF16` ~18.0 GB) | [nassila-sanad-7b](https://huggingface.co/QinEmPeRoR93/nassila-sanad-7b) |
 
-Six default GGUFs (**Q2_K / Q3_K_M / Q4_K_M / Q5_K_M / Q6_K / Q8_0**) share the same FT-6 trunk (converted with `--no-mtp`). Matching **MTP** files (`nassila-sanad-9b-mtp-*.gguf`) are for `llama-server` speculative decode. Typical filenames: `nassila-sanad-9b-q4_k_m.gguf`, `nassila-sanad-9b-q6_k.gguf`.
+Five GGUFs (**`Q4_K_M` / `Q5_K_M` / `Q6_K` / `Q8_0` / `BF16`**) share the same FT-7L trunk. **`Q6_K`** (~7.4 GB) is the recommended default; **`Q5_K_M`** (~6.5 GB) is the safe **8 GB VRAM** tier; **`Q4_K_M`** (~5.6 GB) is a compact fallback with reduced Arabic precision. **`Q3_K_M`** and lower are intentionally excluded due to degraded Arabic grounding. Typical filenames: `nassila-sanad-7b-q6_k.gguf`, `nassila-sanad-7b-q5_k_m.gguf`.
 
 <Callout variant="info" title="Language">
-Nassila's **UI** is bilingual (English and Arabic). Sanad was fine-tuned on **English** full-text only; **Arabic L3 grounding is unvalidated** until **FT-7** (planned app **2.2.0**). Always verify verdicts manually.
+**Sanad 7B (FT-7L)** supports both **English and Arabic** full-text claim grounding. Always verify verdicts manually before submission.
 </Callout>
 
-**Retired (abstract-era):** `nassila-sanad-4b` (S15), `nassila-sanad-12b` (S14), `nassila-sanad-e4b` (S12) — their cards stay on Hugging Face for legacy downloads only.
+**Superseded / retired:** `nassila-sanad-9b` (FT-6, English-only) is superseded by Sanad 7B; abstract-era `nassila-sanad-4b` (S15), `nassila-sanad-12b` (S14), and `nassila-sanad-e4b` (S12) are retired. Their cards stay on Hugging Face for legacy downloads only.
 
 ## Tier behavior in the app
 
 | Tier chip | Checkpoint | When to use |
 |-----------|------------|-------------|
-| **9B** | FT-6 | Sole Sanad tier — you pick the quant |
+| **7B** | FT-7L | Sole active bilingual Sanad tier (`Q6_K` recommended default; `Q5_K_M` for 8 GB VRAM) |
 
 Switch from the **Sanad bar** tier chip or **Settings → Passage grounding**.
 
@@ -42,8 +42,7 @@ Sanad talks to any **OpenAI-compatible** `/v1/chat/completions` endpoint:
 
 | Runner | Default base URL |
 |--------|------------------|
-| LM Studio | `http://localhost:1234` |
-| Ollama | `http://localhost:11434` |
+| llama.cpp | `http://localhost:8080` |
 | vLLM | Your server URL |
 | Custom | User-defined |
 
@@ -59,13 +58,13 @@ Sanad grounds against **full-text source excerpts**. **Masdar** adds open-access
 
 ## Distribution policy
 
-- **Bring your own GGUF** or use Ollama pull from Hugging Face Hub
+- **Bring your own GGUF** for `llama.cpp` (requires a build `>= b13432` with `k2-horizon` support)
 - No automatic download of model weights without your action
 - Cloud API preset optional — you supply endpoint and credentials
 
 ## Future
 
-**5.0.0 One Nassila** is a routed pack of independently gated artifacts, **not** one merged multi-worker GGUF. Today, production grounding uses the **Sanad 9B** GGUF above.
+**5.0.0 One Nassila** is a routed pack of independently gated artifacts, **not** one merged multi-worker GGUF. Today, production grounding uses the **Sanad 7B** GGUF above.
 
 ## Related pages
 

@@ -77,7 +77,7 @@
     "requirements": "System requirements",
     "reqOs": "Windows 10 or later (64-bit)",
     "reqRam": "4 GB RAM minimum; 8 GB recommended for manuscript audit with local LLM",
-    "reqDisk": "~200 MB for the app; additional space for LM Studio models if using Sanad",
+    "reqDisk": "~200 MB for the app; additional space for local GGUF models if using Sanad",
     "install": "Install",
     "installSteps": "Download the installer, run Nassila Setup, and launch from the Start menu. No account required.",
     "source": "Source code",
@@ -90,7 +90,7 @@
     "network": "When the network is used",
     "networkBody": "Registry verification, DOI lookup, predatory-list sync, open-access source fetch, and optional LLM calls run only when you trigger those actions.",
     "local": "Local LLM",
-    "localBody": "Sanad grounding talks to LM Studio, Ollama, or another endpoint you configure — not a cloud default."
+    "localBody": "Sanad grounding talks to the llama.cpp desktop app or another endpoint you configure — not a cloud default."
   },
   "about": {
     "title": "About Nassila",

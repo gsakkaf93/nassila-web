@@ -1,6 +1,6 @@
 ---
 title: Sanad setup
-description: Download the Sanad 9B model, configure LM Studio, Ollama, vLLM, Custom, or Cloud API, and enable passage grounding.
+description: Download the Sanad 7B bilingual model, configure llama.cpp, vLLM, Custom, or Cloud API, and enable passage grounding.
 section: docs.sectionManuscript
 ---
 
@@ -16,24 +16,24 @@ Sanad GGUF files are **not bundled** in the installer. Download from Hugging Fac
 
 | Model | Model ID | VRAM (approx.) | Hugging Face |
 |-------|----------|----------------|--------------|
-| **Sanad 9B** (sole tier) | `nassila-sanad-9b` | Q2_K ~3.6 GB → Q8_0 ~8.9 GB (Q6_K ~6.9 GB) | [nassila-sanad-9b](https://huggingface.co/QinEmPeRoR93/nassila-sanad-9b) |
+| **Sanad 7B** (sole tier, EN + AR) | `nassila-sanad-7b` | Q4_K_M ~5.6 GB → Q8_0 ~9.6 GB (**Q6_K ~7.4 GB recommended default**) | [nassila-sanad-7b](https://huggingface.co/QinEmPeRoR93/nassila-sanad-7b) |
 
-Six GGUFs (Q2_K / Q3_K_M / Q4_K_M / Q5_K_M / Q6_K / Q8_0) share the same trained weights — pick the largest your memory allows.
+Five GGUFs (`Q4_K_M` / `Q5_K_M` / `Q6_K` / `Q8_0` / `BF16`) share the same trained weights. **`Q6_K`** is the recommended default; **`Q5_K_M`** fits safely in **8 GB VRAM**; **`Q4_K_M`** is a compact fallback with reduced Arabic precision. **`Q3_K_M`** and lower are intentionally excluded because 3-bit quantization degrades Arabic grounding.
 
 <Callout variant="info" title="Language">
-Nassila's **UI** is bilingual (English and Arabic). Sanad was fine-tuned on **English** full-text only; **Arabic L3 grounding is unvalidated** until **FT-7** (planned app **2.2.0**). Always verify verdicts manually.
+Nassila's **UI** and **Sanad 7B (FT-7L)** both support **English and Arabic** full-text claim grounding. Always verify verdicts manually before submission.
 </Callout>
 
-<Callout variant="info" title="Note: older models retired">
-The abstract-era checkpoints **`nassila-sanad-4b`** (S15), **`nassila-sanad-12b`** (S14), and **`nassila-sanad-e4b`** (S12) are **retired** — the app ships **Sanad 9B** as the only Sanad model. Their cards remain on Hugging Face for legacy downloads.
+<Callout variant="info" title="Note: older models superseded / retired">
+The previous English-only release **`nassila-sanad-9b`** (FT-6) and the abstract-era checkpoints **`nassila-sanad-4b`** (S15), **`nassila-sanad-12b`** (S14), and **`nassila-sanad-e4b`** (S12) are **superseded / retired** — Nassila uses **Sanad 7B** as the sole active model. Their cards remain on Hugging Face for legacy downloads only.
 </Callout>
 
-In Nassila: **Settings → Passage grounding** — the Sanad bar shows a single **9B** tier; the model field auto-fills `nassila-sanad-9b` when using a **local** Nassila GGUF.
+In Nassila: **Settings → Passage grounding** — the Sanad bar shows a single **7B** tier; the model field auto-fills `nassila-sanad-7b` when using a **local** Nassila GGUF.
 
-<Figure src="/media/ui-sanad-setup.png" alt="Set up Sanad dialog with the Sanad 9B download link and privacy note" caption="The first-use Set up Sanad dialog — grounding sends passage text only to the endpoint you configure." />
+<Figure src="/media/ui-sanad-setup.png" alt="Set up Sanad dialog with the Sanad model download link and privacy note" caption="The first-use Set up Sanad dialog — grounding sends passage text only to the endpoint you configure." />
 
 <Callout variant="info" title="FT = full-text checkpoint">
-**FT-6** labels the Sanad 9B model generation on Hugging Face (v119) — separate from app version. Details: [Local models](/docs/local-models).
+**FT-7L (`v131`)** labels the Sanad 7B bilingual checkpoint on Hugging Face (built on `Jais-3-7B`) — separate from app version. Details: [Local models](/docs/local-models).
 </Callout>
 
 ## Configure in Nassila
@@ -43,10 +43,10 @@ In Nassila: **Settings → Passage grounding** — the Sanad bar shows a single 
 **Settings → Passage grounding** (or the in-app **Set up Sanad** link — full detail lives here on the website).
 </Step>
 <Step title="Choose local or cloud">
-Under **Provider**, pick a **local** runner (LM Studio, Ollama, vLLM, Custom) for the Nassila Sanad GGUF, or **Cloud API** for an experimental third-party model.
+Under **Provider**, pick a **local** runner (**llama.cpp**, **vLLM**, **Custom**) for the Nassila Sanad GGUF, or **Cloud API** for an experimental third-party model.
 </Step>
 <Step title="Set base URL and model ID">
-Base URL must match your runner or API. Model ID must match what the server exposes (`ollama list`, LM Studio loaded model, or cloud model name).
+Base URL must match your runner or API. Model ID must match what the server exposes (e.g. from `/v1/models`).
 </Step>
 <Step title="Test connection">
 Use **Test connection** in settings before your first audit. Fix base URL, model id, or API key until it passes.
@@ -61,98 +61,37 @@ Toggle Sanad on the **Sanad bar** when running a manuscript audit.
 Pick the tab that matches your provider. Local tabs use the Nassila-trained Sanad model; **Cloud API** uses whatever model your vendor exposes (quality not guaranteed).
 
 <Tabs>
-<Tab label="LM Studio (recommended)">
+<Tab label="llama.cpp (recommended)">
 
 <Steps>
-<Step title="Install LM Studio">
-Download from [lmstudio.ai](https://lmstudio.ai/).
+<Step title="Install llama.cpp">
+Install the **`llama.cpp` desktop app** or a recent **`llama-server`** build (`>= b13432`, with `k2-horizon` architecture support) from [ggml-org/llama.cpp releases](https://github.com/ggml-org/llama.cpp/releases).
 </Step>
-<Step title="Load a Sanad GGUF">
-Download **nassila-sanad-9b** from Hugging Face (table above) and load the file in LM Studio.
+<Step title="Download a Sanad 7B GGUF">
+Download **`nassila-sanad-7b-q6_k.gguf`** (**recommended default**, `~7.4 GB`), or **`nassila-sanad-7b-q5_k_m.gguf`** (**safe 8 GB VRAM tier**, `~6.5 GB`) from Hugging Face.
 </Step>
-<Step title="Start Local Server">
-In LM Studio, start the **Local Server** (OpenAI-compatible API on port 1234 by default).
+<Step title="Start the local server">
+Open the GGUF and start the local server in the **llama.cpp desktop app** (default port **8080**), or run `llama-server` directly:
+
+<CodeBlock>llama-server -m nassila-sanad-7b-q6_k.gguf --host 127.0.0.1 --port 8080 --ctx-size 8192 --n-gpu-layers 99 --jinja -fa on</CodeBlock>
 </Step>
 <Step title="Match Nassila settings">
-Preset **LM Studio**. Base URL:
+Preset **llama.cpp**. Base URL:
 
-<CodeBlock>http://localhost:1234</CodeBlock>
+<CodeBlock>http://localhost:8080</CodeBlock>
 
-Model field: `nassila-sanad-9b` or the exact id LM Studio shows for the loaded GGUF.
+Model field: `nassila-sanad-7b` (or the exact id your server reports in `/v1/models`).
 </Step>
 </Steps>
 
-No template setup needed — Qwen3.5 thinking traces are stripped automatically in Nassila.
-
-</Tab>
-<Tab label="Ollama">
-
-<Steps>
-<Step title="Install Ollama">
-Download from [ollama.com](https://ollama.com/).
-</Step>
-<Step title="Pull from Hugging Face">
-<CodeBlock>ollama pull huggingface.co/QinEmPeRoR93/nassila-sanad-9b:Q6_K</CodeBlock>
-
-Pick your quant tag (Q2_K–Q8_0) and verify it matches the file name on the model card.
-</Step>
-<Step title="Match Nassila settings">
-Preset **Ollama**. Base URL:
-
-<CodeBlock>http://localhost:11434</CodeBlock>
-
-Model field must match **`ollama list`** exactly after pull.
-</Step>
-<Step title="Already have a .gguf on disk?">
-Create a Modelfile with `FROM ./your-file.gguf`, then run `ollama create` with a name you will use in Nassila's model field.
-</Step>
-</Steps>
-
-No template setup needed — Qwen3.5 thinking traces are stripped automatically in Nassila.
-
-</Tab>
-<Tab label="llama.cpp">
-
-Serve the Sanad GGUF directly with `llama-server`:
-
-<CodeBlock>llama-server -m nassila-sanad-9b-q6_k.gguf --host 127.0.0.1 --port 1234 --ctx-size 8192 --n-gpu-layers 99 --jinja --chat-template-file qwen3.5-no-thinking.jinja</CodeBlock>
-
-Qwen3.5 **thinks by default**; without the no-thinking template it emits a `thinking` trace before the JSON and the output gets cut off. Nassila 1.8.0+ strips traces in-app as a backup, but serving with the template gives the cleanest output.
-
-Create `qwen3.5-no-thinking.jinja` with the template below, then pass it with `--chat-template-file` as above:
-
-```jinja
-{% set enable_thinking = false %}
-{%- for message in messages %}
-{%- if message['role'] == 'system' %}
-{{- '<|im_start|>system\n' + message['content'] + '<|im_end|>\n' }}
-{%- elif message['role'] == 'user' %}
-{{- '<|im_start|>user\n' + message['content'] + '<|im_end|>\n' }}
-{%- elif message['role'] == 'assistant' %}
-{{- '<|im_start|>assistant\n' + message['content'] + '<|im_end|>\n' }}
-{%- endif %}
-{%- endfor %}
-{%- if add_generation_prompt %}
-{{- '<|im_start|>assistant\n' }}
-{%- endif %}
-```
-
-<Steps>
-<Step title="Match Nassila settings">
-Preset **Custom**. Base URL:
-
-<CodeBlock>http://localhost:1234</CodeBlock>
-
-Model field: the model id your `llama-server` exposes.
-</Step>
-</Steps>
+No custom chat-template workaround is needed — **Sanad 7B** embeds the `k2-horizon` template and outputs strict JSON directly.
 
 </Tab>
 <Tab label="vLLM">
 
 <Steps>
 <Step title="Serve a Sanad GGUF">
-Follow [vLLM docs](https://docs.vllm.ai/en/latest/) (or another OpenAI-compatible server) to serve **nassila-sanad-9b** (e.g. `nassila-sanad-9b-q6_k.gguf`) for your GPU/RAM.
+Follow [vLLM docs](https://docs.vllm.ai/en/latest/) (or another OpenAI-compatible server) to serve **`nassila-sanad-7b`** (e.g. `nassila-sanad-7b-q6_k.gguf`) for your GPU/RAM.
 </Step>
 <Step title="Note the model id">
 Your server exposes a model id string in its `/v1/models` response — copy that exactly.
@@ -165,7 +104,7 @@ Preset **vLLM** or **Custom**. Base URL is your server's root (often `http://loc
 </Tab>
 <Tab label="Custom endpoint">
 
-For any **local** OpenAI-compatible server (llama.cpp server, text-generation-webui, etc. — llama.cpp users see the dedicated [tab above](#llama-cpp)):
+For any **local** OpenAI-compatible server (`llama-server` on a custom port, text-generation-webui, etc.):
 
 <Steps>
 <Step title="Start your server">
@@ -183,7 +122,7 @@ Preset **Custom**. Enter your base URL and the model id your server reports. For
 <Tab label="Cloud API">
 
 <Callout variant="warning" title="Experimental — not Nassila Sanad">
-Cloud models are **not** Nassila-trained Sanad checkpoints. Grounding quality is **experimental**. Prefer the local **Sanad 9B** GGUF for submission-critical work.
+Cloud models are **not** Nassila-trained Sanad checkpoints. Grounding quality is **experimental**. Prefer the local **Sanad 7B** GGUF for submission-critical work.
 </Callout>
 
 <Steps>
@@ -203,7 +142,7 @@ If not auto-filled: base URL examples:
 
 <CodeBlock>https://openrouter.ai/api/v1</CodeBlock>
 
-Model field = the provider's model name (e.g. a chat model your account can access). Local Sanad is a single **9B** model — cloud uses your chosen model as-is.
+Model field = the provider's model name (e.g. a chat model your account can access). Local Sanad is a single **7B** model — cloud uses your chosen model as-is.
 </Step>
 <Step title="Review privacy before auditing">
 Manuscript passage text is sent to **your cloud vendor** when grounding runs. Read their retention and training policies for sensitive drafts.
@@ -223,9 +162,9 @@ Manuscript passage text is sent to **your cloud vendor** when grounding runs. Re
 
 | Problem | What to try |
 |---------|-------------|
-| Connection refused | Confirm runner server is running; check base URL port |
-| Model not found | Match model id to LM Studio loaded model or `ollama list` |
-| Slow or OOM | Use a smaller quant (Q2_K / Q4_K_M); close other GPU apps |
+| Connection refused | Confirm the `llama.cpp` desktop app server (or `llama-server`) is running; check base URL port (default `8080`) |
+| Model not found | Match model id to the loaded GGUF name exposed by your `llama.cpp` server (`/v1/models`) |
+| Slow or OOM | Use `Q5_K_M` (8 GB VRAM) or `Q4_K_M` (compact fallback; reduced Arabic precision) and close other GPU apps |
 | Empty grounding | Enable Sanad toggle; confirm source excerpt is not `Unavailable` |
 | Cloud test fails | Verify API key, `/v1` suffix on base URL, and model name with provider |
 

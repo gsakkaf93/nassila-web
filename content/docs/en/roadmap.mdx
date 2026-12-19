@@ -8,7 +8,7 @@ This page lists **user-visible** planned work and known gaps. It does not cover 
 
 ## Current release
 
-**Nassila 2.1.2 · Arabic localization & security hardening** — Comprehensive audit of Arabic UI translations and menu localization, full 6-form CLDR pluralization rules for citations and issues, zero dependency vulnerabilities (`npm audit` reports 0), Electron 42.11.18, PDF.js 6.4.299 with hardened worker cleanup, and zero-dependency Windows ICO generation. Builds on **2.1.1 · Arabic OCR fidelity**. See [Changelog](/changelog).
+**Nassila 2.2.0 · Sanad Arabic** — Bilingual English & Arabic L3 passage grounding powered by **Sanad 7B** (`nassila-sanad-7b`, **`Q6_K`** recommended default, **`Q5_K_M`** for 8 GB VRAM), `llama.cpp` desktop & server runner (`http://localhost:8080`, with automatic legacy preset migration), Arabic-Indic numeral parity, and refined Arabic Sanad setup copy. Builds on **2.1.2 · Arabic localization & security hardening**. See [Changelog](/changelog).
 
 ## Release train (planned)
 
@@ -16,16 +16,15 @@ App versions use **worker-themed codenames**. Suggested near-term cuts (not date
 
 | Version | Codename | Focus |
 |---------|----------|--------|
-| **2.2.0** | **Sanad Arabic** | Native Arabic L3 grounding (FT-7) |
+| **2.3.0** | **Masdar Auto** | Auto cited-PDF ingest; library proxy prefixes; page provenance; Zenodo/GitHub Resolve |
 
-**Recommended cut order:** **2.1.2 Arabic localization & security hardening** (shipped) → 2.2.0 Sanad Arabic (paused).
+**Recommended cut order:** **2.2.0 Sanad Arabic** (shipped) → **2.3.0 Masdar Auto** → **2.4.0 Tasnif Risk** → **2.5.0 Projects Ledger**.
 
-> **Sanad FT-6** shipped on Hugging Face (2026-08-21) — Hub/GGUF only; **no 1.9.0 installer**. Use the current app with updated GGUFs.
+> **Sanad 7B (FT-7L, EN + AR)** is live in **2.2.0**, superseding English-only **Sanad 9B (FT-6)**.
 
-### 2.2.0 — Sanad Arabic
+### 2.3.0 — Masdar Auto
 
-- Native Arabic L3 grounding on Sanad 9B once FT-7 is published
-- Until then: **verify Arabic verdicts manually**
+- Auto cited-PDF ingest without per-row manual attach, configurable library proxy prefixes, Maktab page provenance chips, and Zenodo/GitHub Resolve support.
 
 ## Longer horizon (2.3.0–5.0.0)
 
@@ -49,6 +48,7 @@ Direction, not a promise — versions and scope can move when we cut.
 
 | Version | Codename | Highlight |
 |---------|----------|-----------|
+| **2.2.0** | **Sanad Arabic** | Bilingual EN + AR L3 grounding on Sanad 7B (`Q6_K` default, `Q5_K_M` 8 GB VRAM); `llama.cpp` (`:8080`) preset + legacy migration; Arabic-Indic digit parity |
 | **2.1.2** | **Arabic localization & security hardening** | Comprehensive Arabic translation audit; CLDR 6-form plurals; 0 vulnerabilities; Electron 42 & PDF.js 6; worker cleanup |
 | **2.1.1** | **Arabic OCR fidelity** | Arabic line order; legacy-encoded layers sent to OCR; optional Indra download reads Arabic scans, with Paddle as the fallback |
 | **2.1.0** | **Maktab Arabic** | Production Arabic scan OCR (Paddle); Arabic-aware citation mapping; Arabic L3 still unvalidated |
@@ -71,10 +71,10 @@ Direction, not a promise — versions and scope can move when we cut.
 
 ## Worker maturity
 
-| Worker | Today (2.1.2) | Target |
+| Worker | Today (2.2.0) | Target |
 |--------|---------------|--------|
 | **Raqim** | L1/L2, Resolve, statute, web gray lit; Wayback gating; confirm-before-apply | Signals assistance **3.2.0** |
-| **Sanad** | L3; 9B FT-6 sole published Hub tier | Arabic L3 **2.2**; EN+AR mixed-script **3.3** |
+| **Sanad** | Live — bilingual EN + AR L3 on **Sanad 7B** (`Q6_K` default, `Q5_K_M` 8 GB VRAM) over `llama.cpp` | EN+AR mixed-script **3.3.0** |
 | **Maktab** | DOCX/pdf.js; native inspector; Latin OCR; **production Arabic scan OCR** | Further ingest polish as warranted |
 | **Masdar** | OA PDF + per-ref attach; papers dedupe/folder attach | Auto cited-PDF ingest → **2.3** |
 | **Tasnif / Sharh** | Inline deterministic; Sharh-lite summary (+ dedupe outcome line) | Risk signals **2.4**; richer explanations **3.1** |
@@ -131,7 +131,7 @@ Items not given a version above. **3.0.0 Ouroboros** is now on the longer-horizo
 
 | Item | Notes |
 |------|-------|
-| **Default cloud LLM** | Local Sanad (9B) stays the primary path |
+| **Default cloud LLM** | Local Sanad (`7B`) stays the primary path |
 | **Merged multi-worker GGUF** | **Non-goal** under **5.0.0** — routed pack instead |
 | **Cloud collaboration / sync** | Needs project model and privacy beyond local `.nassila` files; **5.0.0** ships offline review packages instead |
 | **Open-ended drafting / cover letters** | Out of scope — integrity workflow, not authorship |
@@ -145,11 +145,10 @@ Items not given a version above. **3.0.0 Ouroboros** is now on the longer-horizo
 - One merged multi-worker GGUF as the 5.0.0 ship identity
 - Automatic paywall bypass via Unpaywall email
 - In-app training tables, eval scores, or internal checkpoint gates
-- Arabic L3 grounding quality until **2.2.0 Sanad Arabic**
 - Sanad languages beyond English and Arabic
 
 ## Related pages
 
 - [Workers glossary](/docs/workers)
-- [Local models](/docs/local-models) — Sanad 9B (sole tier)
+- [Local models](/docs/local-models) — Sanad 7B (sole tier, EN + AR)
 - [Changelog](/changelog)

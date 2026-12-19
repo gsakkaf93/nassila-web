@@ -1,10 +1,10 @@
 /** Public release train — user-facing only. App semver ≠ Sanad SNN checkpoints. */
 
 export const CURRENT_RELEASE = {
-  version: '2.1.2',
-  codenameEn: 'Arabic localization & security hardening',
-  codenameAr: 'تدقيق التعريب والتحصين الأمني',
-  date: '2026-10-27',
+  version: '2.2.0',
+  codenameEn: 'Sanad Arabic',
+  codenameAr: 'سند عربي',
+  date: '2026-12-19',
   workers: {
     maktabOcr: 'live',
     shahid: 'live',
@@ -23,18 +23,28 @@ export type ReleaseTrainEntry = {
 /** Upcoming / not yet shipped — user-visible focus only. */
 export const RELEASE_TRAIN: ReleaseTrainEntry[] = [
   {
-    version: '2.2.0',
-    codenameEn: 'Sanad Arabic',
-    codenameAr: 'سند عربي',
+    version: '2.3.0',
+    codenameEn: 'Masdar Auto',
+    codenameAr: 'مصدر آلي',
     status: 'planned',
     summaryEn:
-      'Native Arabic L3 grounding on Sanad 9B (FT-7) once the model is published. Until then, verify Arabic verdicts manually.',
+      'Auto cited-PDF ingest, configurable library proxy prefixes, page provenance chips, and Zenodo/GitHub Resolve.',
     summaryAr:
-      'توثيق L3 أصيل بالعربية على سند 9B (FT-7) بعد نشر النموذج. حتى ذلك الحين تحقّق من أحكام العربية يدوياً.',
+      'الاستيعاب المؤتمت لملفات PDF المستشهد بها، وبادئات بروكسي المكتبات الجامعية، وشارات توثيق الصفحة، ومطابقة Zenodo وGitHub.',
   },
 ]
 
 export const SHIPPED_CODENAMES: ReleaseTrainEntry[] = [
+  {
+    version: '2.2.0',
+    codenameEn: 'Sanad Arabic',
+    codenameAr: 'سند عربي',
+    status: 'shipped',
+    summaryEn:
+      'Bilingual English & Arabic L3 passage grounding powered by Sanad 7B (Q6_K recommended default, Q5_K_M for 8 GB VRAM), llama.cpp desktop/server runner (:8080) with automatic legacy preset migration, Arabic-Indic digit parity, and Arabic Sanad setup copy polish.',
+    summaryAr:
+      'توثيق الادعاءات بالمصدر (L3) ثنائي اللغة بالعربية والإنجليزية عبر نموذج سند 7B (يُوصى بـ Q6_K افتراضيًا وQ5_K_M لذاكرة VRAM بسعة 8 جيجابايت)، ومشغّل تطبيق llama.cpp لسطح المكتب (:8080) مع ترحيل تلقائي للإعدادات السابقة، وتكافؤ الأرقام المشرقية، وتنقيح نصوص إعداد سند بالعربية.',
+  },
   {
     version: '2.1.2',
     codenameEn: 'Arabic localization & security hardening',
@@ -231,14 +241,24 @@ export type SanadCheckpoint = {
 /** S/FT = Sanad checkpoint labels. Independent of app semver (e.g. app 1.8.0 ≠ FT-6). */
 export const SANAD_CHECKPOINTS: SanadCheckpoint[] = [
   {
+    id: 'FT-7L',
+    tierEn: 'Sole tier · 7B (Jais-3-7B, EN + AR)',
+    tierAr: 'المستوى الوحيد · 7B (Jais-3-7B، العربية والإنجليزية)',
+    modelId: 'nassila-sanad-7b',
+    hfUrl: 'https://huggingface.co/QinEmPeRoR93/nassila-sanad-7b',
+    vram: '~7.4 GB (Q6_K) / ~6.5 GB (Q5_K_M)',
+    roleEn: 'Single Sanad model — FT-7L / v131; Q6_K recommended default (Q5_K_M for 8 GB VRAM)',
+    roleAr: 'نموذج سند الوحيد — FT-7L / v131؛ يُوصى بـ Q6_K افتراضيًا (وQ5_K_M لذاكرة VRAM بسعة 8 جيجابايت)',
+  },
+  {
     id: 'FT-6',
-    tierEn: 'Sole tier · 9B (Qwen 3.5)',
-    tierAr: 'المستوى الوحيد · 9B (Qwen 3.5)',
+    tierEn: '9B (Superseded — English only)',
+    tierAr: '9B (مستبدَل — إنجليزي فقط)',
     modelId: 'nassila-sanad-9b',
     hfUrl: 'https://huggingface.co/QinEmPeRoR93/nassila-sanad-9b',
     vram: '~6.9 GB (Q6_K)',
-    roleEn: 'Single Sanad model — FT-6 / v119; pick your quant (6 default + 6 MTP GGUFs)',
-    roleAr: 'نموذج سند الوحيد — FT-6 / v119؛ اختر الكم بنفسك (6 افتراضي + 6 MTP)',
+    roleEn: 'Superseded by Sanad 7B (FT-7L); English-only FT-6 / v119 release kept on Hugging Face for legacy use',
+    roleAr: 'استُبدل بنموذج سند 7B (FT-7L)؛ وتظل نسخة FT-6 / v119 الإنجليزية فقط متاحة على Hugging Face للاستخدام القديم',
   },
   {
     id: 'S15',
