@@ -2,7 +2,7 @@
 
 **Live:** [https://nassila-web.vercel.app](https://nassila-web.vercel.app) (EN · [AR](https://nassila-web.vercel.app/ar))
 
-Public marketing and documentation site for [Nassila](https://github.com/jamalesam93/Nassila) — bilingual (EN/AR), custom Next.js layout, hosted on Vercel.
+Public marketing and documentation site for [Nassila](https://github.com/gsakkaf93/Nassila) — bilingual (EN/AR), custom Next.js layout, hosted on Vercel.
 
 ## Develop
 
@@ -24,7 +24,7 @@ npm start
 
 Production: **https://nassila-web.vercel.app** (Vercel project `nassila-web`).
 
-- **Vercel:** [github.com/jamalesam93/nassila-web](https://github.com/jamalesam93/nassila-web) → import, build `npm run build`
+- **Vercel:** [github.com/gsakkaf93/nassila-web](https://github.com/gsakkaf93/nassila-web) → import, build `npm run build`
 - **Netlify:** same; use the Next.js runtime plugin
 
 `NEXT_PUBLIC_SITE_URL` is set to `https://nassila-web.vercel.app` on Vercel. Update it only if you add a custom domain later.

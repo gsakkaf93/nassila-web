@@ -1,6 +1,6 @@
 # Nassila website — design checklist
 
-Extends [Nassila DESIGN.md](https://github.com/jamalesam93/Nassila/blob/main/docs/DESIGN.md) Impeccable bans to the public site.
+Extends [Nassila DESIGN.md](https://github.com/gsakkaf93/Nassila/blob/main/docs/DESIGN.md) Impeccable bans to the public site.
 
 ## Ship
 

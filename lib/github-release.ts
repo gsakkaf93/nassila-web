@@ -1,4 +1,4 @@
-const GITHUB_REPO = 'jamalesam93/Nassila'
+const GITHUB_REPO = 'gsakkaf93/Nassila'
 const RELEASES_LATEST = `https://github.com/${GITHUB_REPO}/releases/latest`
 const API_LATEST = `https://api.github.com/repos/${GITHUB_REPO}/releases/latest`
 

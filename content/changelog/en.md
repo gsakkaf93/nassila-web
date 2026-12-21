@@ -14,7 +14,7 @@
 
 - **Arabic Sanad setup copy.** Audited and refined Arabic labels and guidance across the Sanad setup modal and Local models settings.
 
-[Full history on GitHub](https://github.com/jamalesam93/Nassila/blob/main/CHANGELOG.md)
+[Full history on GitHub](https://github.com/gsakkaf93/Nassila/blob/main/CHANGELOG.md)
 
 ## [2.1.2] — 2026-10-27 · Arabic localization & security hardening
 
@@ -33,7 +33,7 @@
 - **Electron & PDF.js upgrades.** Upgraded Electron to `42.11.18` (clearing 14 CVE advisories) and PDF.js to `6.4.299`.
 - **0 dependency vulnerabilities.** Resolved all transitive vulnerabilities in `adm-zip`, `@xmldom/xmldom`, `postcss`, and `vite`. Both `npm audit --omit=dev` and full audit report zero vulnerabilities.
 
-[Full history on GitHub](https://github.com/jamalesam93/Nassila/blob/main/CHANGELOG.md)
+[Full history on GitHub](https://github.com/gsakkaf93/Nassila/blob/main/CHANGELOG.md)
 
 ## [2.1.1] — 2026-10-23 · Arabic OCR fidelity
 
@@ -52,7 +52,7 @@
 - **Smaller Windows install.** Native libraries for other operating systems are no longer included.
 - **Arabic L3 grounding stays unvalidated.** That work remains **2.2.0**.
 
-[Full history on GitHub](https://github.com/jamalesam93/Nassila/blob/main/CHANGELOG.md)
+[Full history on GitHub](https://github.com/gsakkaf93/Nassila/blob/main/CHANGELOG.md)
 
 ## [2.1.0] — 2026-09-18 · Maktab Arabic
 
@@ -65,7 +65,7 @@
 
 - **Arabic L3 grounding stays unvalidated** — Sanad verdicts on Arabic manuscripts are not a 2.1.0 claim. That work is **2.2.0**.
 
-[Full history on GitHub](https://github.com/jamalesam93/Nassila/blob/main/CHANGELOG.md)
+[Full history on GitHub](https://github.com/gsakkaf93/Nassila/blob/main/CHANGELOG.md)
 
 ## [2.0.0] — 2026-09-06 · MaktabOCR + Shahid
 
@@ -79,7 +79,7 @@
 - **Abstract-Only Caution Chips** — clear indicators display on paywalled or closed-access citations evaluated only from abstracts, alerting authors when full-text inspection is recommended.
 - **Offline Stability & Clean Installation** — verified zero-network installation and execution on Windows workstations with bundled language resources, full local privacy, and strict security boundaries.
 
-[Full history on GitHub](https://github.com/jamalesam93/Nassila/blob/main/CHANGELOG.md)
+[Full history on GitHub](https://github.com/gsakkaf93/Nassila/blob/main/CHANGELOG.md)
 
 ## [1.10.1] — 2026-08-23 · Packaged network parity
 
@@ -89,7 +89,7 @@
 - **DOI lookup works in installed builds** — the row-level "Find DOI" action and the "Find Missing DOIs" menu used the same blocked path.
 - **Autocorrect's online step and the input-bar "Resolve" button work in installed builds** — both were silently blocked by the same security policy; both now resolve through the main process.
 
-[Full history on GitHub](https://github.com/jamalesam93/Nassila/blob/main/CHANGELOG.md)
+[Full history on GitHub](https://github.com/gsakkaf93/Nassila/blob/main/CHANGELOG.md)
 
 ## [1.10.0] — 2026-08-22 · Masdar Papers
 
@@ -306,4 +306,4 @@
 - Autocorrect, duplicate detection, predatory-journal flags, CSL export (thousands of styles).
 - English and Arabic UI with bilingual product positioning.
 
-[Full history on GitHub](https://github.com/jamalesam93/Nassila/blob/main/CHANGELOG.md)
+[Full history on GitHub](https://github.com/gsakkaf93/Nassila/blob/main/CHANGELOG.md)

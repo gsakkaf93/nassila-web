@@ -1,6 +1,6 @@
 # AGENTS.md — nassila-web
 
-Public marketing and documentation site for [Nassila](https://github.com/jamalesam93/Nassila) — bilingual (EN/AR), Next.js, Vercel.
+Public marketing and documentation site for [Nassila](https://github.com/gsakkaf93/Nassila) — bilingual (EN/AR), Next.js, Vercel.
 
 <!-- BEGIN:nextjs-agent-rules -->
 ## Next.js note
@@ -69,6 +69,6 @@ npm run build  # run after doc/i18n changes
 
 ## Change discipline
 
-- Match existing MDX and i18n patterns; Arabic worker terms follow [Nassila AR glossary](https://github.com/jamalesam93/Nassila/blob/main/docs/AR_I18N_GLOSSARY.md).
+- Match existing MDX and i18n patterns; Arabic worker terms follow [Nassila AR glossary](https://github.com/gsakkaf93/Nassila/blob/main/docs/AR_I18N_GLOSSARY.md).
 - After changelog or release-train edits, update `lib/release-train.ts` `CURRENT_RELEASE` when the latest shipped version changed.
 - Keep diffs minimal; do not duplicate full Nassila maintainer docs on the website.
