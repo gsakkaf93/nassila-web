@@ -18,9 +18,9 @@ Local models power **AI-assisted** passage checks. They do not replace L1/L2 reg
 
 | Model ID | Checkpoint | Tier | VRAM (approx.) | Hugging Face |
 |------------|----------|------|----------------|--------------|
-| `nassila-sanad-7b` | **FT-7L** | Sole tier (`Jais-3-7B`, EN + AR) — **`Q6_K` recommended default** | Q4_K_M ~5.6 GB → Q8_0 ~9.6 GB (`BF16` ~18.0 GB) | [nassila-sanad-7b](https://huggingface.co/QinEmPeRoR93/nassila-sanad-7b) |
+| `nassila-sanad-7b` | **FT-7L** | Sole tier (`Jais-3-7B`, EN + AR) — **`DKL-5.6G` recommended default** | DKL-5.6G ~6.0 GB (8 GB VRAM) → Q8_0 ~9.6 GB (`BF16` ~18.0 GB) | [nassila-sanad-7b](https://huggingface.co/QinEmPeRoR93/nassila-sanad-7b) |
 
-Five GGUFs (**`Q4_K_M` / `Q5_K_M` / `Q6_K` / `Q8_0` / `BF16`**) share the same FT-7L trunk. **`Q6_K`** (~7.4 GB) is the recommended default; **`Q5_K_M`** (~6.5 GB) is the safe **8 GB VRAM** tier; **`Q4_K_M`** (~5.6 GB) is a compact fallback with reduced Arabic precision. **`Q3_K_M`** and lower are intentionally excluded due to degraded Arabic grounding. Typical filenames: `nassila-sanad-7b-q6_k.gguf`, `nassila-sanad-7b-q5_k_m.gguf`.
+Three GGUFs (**`DKL-5.6G` / `Q8_0` / `BF16`**) share the same FT-7L trunk. **`DKL-5.6G`** (`nassila-sanad-7b-dkl-5.6g.gguf`, `~6.0 GB` / `5.60 GiB`) is the bilingual ΔKL-optimized recommended default — it fits **8 GB VRAM** (with `-ctk q8_0 -ctv q8_0`) and replaces the earlier uncalibrated `Q6_K`, `Q5_K_M`, and `Q4_K_M` presets. **`Q8_0`** (`~9.6 GB`) is the max-precision tier for 12 GB+ VRAM. **`Q3_K_M`** and lower are intentionally excluded due to degraded Arabic grounding.
 
 <Callout variant="info" title="Language">
 **Sanad 7B (FT-7L)** supports both **English and Arabic** full-text claim grounding. Always verify verdicts manually before submission.
@@ -32,7 +32,7 @@ Five GGUFs (**`Q4_K_M` / `Q5_K_M` / `Q6_K` / `Q8_0` / `BF16`**) share the same F
 
 | Tier chip | Checkpoint | When to use |
 |-----------|------------|-------------|
-| **7B** | FT-7L | Sole active bilingual Sanad tier (`Q6_K` recommended default; `Q5_K_M` for 8 GB VRAM) |
+| **7B** | FT-7L | Sole active bilingual Sanad tier (`DKL-5.6G` recommended default for 8 GB+ VRAM; `Q8_0` for 12 GB+ VRAM) |
 
 Switch from the **Sanad bar** tier chip or **Settings → Passage grounding**.
 

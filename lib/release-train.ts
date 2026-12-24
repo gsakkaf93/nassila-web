@@ -23,14 +23,24 @@ export type ReleaseTrainEntry = {
 /** Upcoming / not yet shipped — user-visible focus only. */
 export const RELEASE_TRAIN: ReleaseTrainEntry[] = [
   {
-    version: '2.3.0',
+    version: '3.0.0',
+    codenameEn: 'Nassila Native',
+    codenameAr: 'ناسيلا الأصيلة',
+    status: 'planned',
+    summaryEn:
+      'Windows Tauri v2 desktop migration with a native Rust document, PDF/OCR, citation, and local semantic-retrieval engine — targeting a sub-50 MB installer and rock-solid Arabic DOCX ingest.',
+    summaryAr:
+      'الانتقال في ويندوز إلى إطار Tauri v2 ونواة Rust أصلية لمعالجة DOCX وPDF والتعرف الضوئي والاسترجاع الدلالي المحلي، في مثبّت دون 50 ميجابايت مع استيراد متقن لمستندات DOCX العربية.',
+  },
+  {
+    version: '3.1.0',
     codenameEn: 'Masdar Auto',
     codenameAr: 'مصدر آلي',
     status: 'planned',
     summaryEn:
-      'Auto cited-PDF ingest, configurable library proxy prefixes, page provenance chips, and Zenodo/GitHub Resolve.',
+      'Auto cited-PDF ingest, configurable library proxy prefixes, page provenance chips, and Zenodo/GitHub Resolve — built natively on Tauri v2.',
     summaryAr:
-      'الاستيعاب المؤتمت لملفات PDF المستشهد بها، وبادئات بروكسي المكتبات الجامعية، وشارات توثيق الصفحة، ومطابقة Zenodo وGitHub.',
+      'استيعاب آلي لملفات PDF المستشهد بها، وبادئات بروكسي المكتبات الجامعية، وشارات توثيق الصفحة، ومطابقة Zenodo وGitHub على Tauri v2.',
   },
 ]
 

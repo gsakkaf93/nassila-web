@@ -30,7 +30,7 @@ section: docs.sectionReference
 |---------|-------------|
 | Connection refused | Start the `llama.cpp` desktop app server (or `llama-server`); verify the base URL port (default `8080`). |
 | Model not found | Match the Nassila model field to the loaded GGUF model id exposed by `llama.cpp` (`/v1/models`). |
-| Out of memory | Use `Q5_K_M` (8 GB VRAM) or `Q4_K_M` (compact fallback; reduced Arabic precision); close other GPU workloads. |
+| Out of memory | Use `nassila-sanad-7b-dkl-5.6g.gguf` (`5.60 GiB`) with `-fa on -ctk q8_0 -ctv q8_0` (8 GB VRAM); close other GPU workloads. |
 | Nonsense JSON / empty claims | Update to latest app release; retry audit; verify manually regardless. |
 
 See [Sanad setup](/docs/sanad-setup) for runner-specific steps.

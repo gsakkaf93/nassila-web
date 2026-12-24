@@ -8,7 +8,7 @@ This page lists **user-visible** planned work and known gaps. It does not cover 
 
 ## Current release
 
-**Nassila 2.2.0 · Sanad Arabic** — Bilingual English & Arabic L3 passage grounding powered by **Sanad 7B** (`nassila-sanad-7b`, **`Q6_K`** recommended default, **`Q5_K_M`** for 8 GB VRAM), `llama.cpp` desktop & server runner (`http://localhost:8080`, with automatic legacy preset migration), Arabic-Indic numeral parity, and refined Arabic Sanad setup copy. Builds on **2.1.2 · Arabic localization & security hardening**. See [Changelog](/changelog).
+**Nassila 2.2.0 · Sanad Arabic** — Bilingual English & Arabic L3 passage grounding powered by **Sanad 7B** (`nassila-sanad-7b`, **`DKL-5.6G`** recommended default for 8 GB+ VRAM), `llama.cpp` desktop & server runner (`http://localhost:8080`, with automatic legacy preset migration), Arabic-Indic numeral parity, and refined Arabic Sanad setup copy. Builds on **2.1.2 · Arabic localization & security hardening**. See [Changelog](/changelog).
 
 ## Release train (planned)
 
@@ -16,30 +16,31 @@ App versions use **worker-themed codenames**. Suggested near-term cuts (not date
 
 | Version | Codename | Focus |
 |---------|----------|--------|
-| **2.3.0** | **Masdar Auto** | Auto cited-PDF ingest; library proxy prefixes; page provenance; Zenodo/GitHub Resolve |
+| **3.0.0** | **Nassila Native** | Windows Tauri v2 shell + native Rust document, PDF/OCR, citation, and local semantic-retrieval engine; sub-50 MB installer target; reliable Arabic DOCX ingest |
 
-**Recommended cut order:** **2.2.0 Sanad Arabic** (shipped) → **2.3.0 Masdar Auto** → **2.4.0 Tasnif Risk** → **2.5.0 Projects Ledger**.
+**Recommended cut order:** **2.2.0 Sanad Arabic** (shipped) → **3.0.0 Nassila Native** (Tauri v2 + Rust engine) → **3.1.0 Masdar Auto** → **3.2.0 Tasnif Risk** → **3.3.0 Projects Ledger** → **3.4.0 Ouroboros**.
 
 > **Sanad 7B (FT-7L, EN + AR)** is live in **2.2.0**, superseding English-only **Sanad 9B (FT-6)**.
 
-### 2.3.0 — Masdar Auto
+### 3.0.0 — Nassila Native
 
-- Auto cited-PDF ingest without per-row manual attach, configurable library proxy prefixes, Maktab page provenance chips, and Zenodo/GitHub Resolve support.
+- Windows Tauri v2 migration replacing the bundled Chromium shell with a native Rust Maktab engine (structured Arabic & English DOCX import, pure-Rust PDF routing and rasterization, lightweight offline Arabic OCR with on-demand layout/table packs, and local semantic excerpt retrieval), targeting a sub-50 MB installer.
 
-## Longer horizon (2.3.0–5.0.0)
+## Longer horizon (3.0.0–5.0.0)
 
 Direction, not a promise — versions and scope can move when we cut.
 
 | Version | Codename | Focus |
 |---------|----------|--------|
-| **2.3.0** | **Masdar Auto** | Auto cited-PDF ingest; library proxy prefixes; page provenance |
-| **2.4.0** | **Tasnif Risk** | Retraction/correction flags; preprint→published version; predatory-list cadence |
-| **2.5.0** | **Projects Ledger** | Action log; New Session; autosave; first-run checklist |
-| **3.0.0** | **Ouroboros** | Closed repair→re-audit loop; crash recovery; signed installers |
-| **3.1.0** | **Sharh Explain** | Richer explanations + annotated evidence export |
-| **3.2.0** | **Raqim Signals** | Webpage metadata and grey-web typing assistance (confirm before apply) |
-| **3.3.0** | **Sanad Bilingual** | English–Arabic mixed manuscripts; stronger EN and AR grounding |
-| **4.0.0** | **Cross-platform** | macOS and Linux installers; Tauri v2 + Rust backend migration (native OCR/PDF pipeline); sub-50 MB installer target |
+| **3.0.0** | **Nassila Native** | Windows Tauri v2 + native Rust Maktab engine (DOCX, PDF/OCR, citations, local semantic retrieval); sub-50 MB installer target |
+| **3.1.0** | **Masdar Auto** | Auto cited-PDF ingest; library proxy prefixes; page provenance; Zenodo/GitHub Resolve |
+| **3.2.0** | **Tasnif Risk** | Retraction/correction flags; preprint→published version; predatory-list cadence |
+| **3.3.0** | **Projects Ledger** | Action log; New Session; autosave; first-run checklist |
+| **3.4.0** | **Ouroboros** | Closed repair→re-audit loop; crash recovery; signed installers & auto-update |
+| **3.5.0** | **Sharh Explain** | Richer explanations + annotated evidence export |
+| **3.6.0** | **Raqim Signals** | Webpage metadata and grey-web typing assistance (confirm before apply) |
+| **3.7.0** | **Sanad Bilingual** | English–Arabic mixed manuscripts; stronger EN and AR grounding |
+| **4.0.0** | **Cross-platform** | macOS and Linux Tauri v2 installers; OCR pack parity; signed/notarized builds |
 | **4.1.0** | **Nassila CLI** | Headless batch audit for editors and CI |
 | **4.2.0** | **Shahid Vision** | Full multimodal Shahid beyond tables and figures |
 | **5.0.0** | **One Nassila** | Routed pack of independently gated artifacts (**not** one merged GGUF); institutional login last resort; offline review packages |
@@ -48,7 +49,7 @@ Direction, not a promise — versions and scope can move when we cut.
 
 | Version | Codename | Highlight |
 |---------|----------|-----------|
-| **2.2.0** | **Sanad Arabic** | Bilingual EN + AR L3 grounding on Sanad 7B (`Q6_K` default, `Q5_K_M` 8 GB VRAM); `llama.cpp` (`:8080`) preset + legacy migration; Arabic-Indic digit parity |
+| **2.2.0** | **Sanad Arabic** | Bilingual EN + AR L3 grounding on Sanad 7B (`DKL-5.6G` default, 8 GB+ VRAM); `llama.cpp` (`:8080`) preset + legacy migration; Arabic-Indic digit parity |
 | **2.1.2** | **Arabic localization & security hardening** | Comprehensive Arabic translation audit; CLDR 6-form plurals; 0 vulnerabilities; Electron 42 & PDF.js 6; worker cleanup |
 | **2.1.1** | **Arabic OCR fidelity** | Arabic line order; legacy-encoded layers sent to OCR; optional Indra download reads Arabic scans, with Paddle as the fallback |
 | **2.1.0** | **Maktab Arabic** | Production Arabic scan OCR (Paddle); Arabic-aware citation mapping; Arabic L3 still unvalidated |
@@ -73,11 +74,11 @@ Direction, not a promise — versions and scope can move when we cut.
 
 | Worker | Today (2.2.0) | Target |
 |--------|---------------|--------|
-| **Raqim** | L1/L2, Resolve, statute, web gray lit; Wayback gating; confirm-before-apply | Signals assistance **3.2.0** |
-| **Sanad** | Live — bilingual EN + AR L3 on **Sanad 7B** (`Q6_K` default, `Q5_K_M` 8 GB VRAM) over `llama.cpp` | EN+AR mixed-script **3.3.0** |
-| **Maktab** | DOCX/pdf.js; native inspector; Latin OCR; **production Arabic scan OCR** | Further ingest polish as warranted |
-| **Masdar** | OA PDF + per-ref attach; papers dedupe/folder attach | Auto cited-PDF ingest → **2.3** |
-| **Tasnif / Sharh** | Inline deterministic; Sharh-lite summary (+ dedupe outcome line) | Risk signals **2.4**; richer explanations **3.1** |
+| **Raqim** | L1/L2, Resolve, statute, web gray lit; Wayback gating; confirm-before-apply | Signals assistance **3.6.0** |
+| **Sanad** | Live — bilingual EN + AR L3 on **Sanad 7B** (`DKL-5.6G` default, 8 GB+ VRAM) over `llama.cpp` | EN+AR mixed-script **3.7.0** |
+| **Maktab** | DOCX/pdf.js; native inspector; Latin OCR; **production Arabic scan OCR** | Native Rust engine + Tauri v2 → **3.0.0** |
+| **Masdar** | OA PDF + per-ref attach; papers dedupe/folder attach | Auto cited-PDF ingest → **3.1.0** |
+| **Tasnif / Sharh** | Inline deterministic; Sharh-lite summary (+ dedupe outcome line) | Risk signals **3.2.0**; richer explanations **3.5.0** |
 | **Shahid** | Live — tables & figures multimodal evidence | Full vision → **4.2** |
 
 ## Manuscript loop (Tier 3 direction)
@@ -92,7 +93,7 @@ Direction, not a promise — versions and scope can move when we cut.
 
 ## Webpage and grey-web citations
 
-Deterministic path shipped in **1.5.0 Raqim Web**. Model-assisted follow-ons shipped in **2.0.0**. Trained webpage facets are planned for **3.2.0**:
+Deterministic path shipped in **1.5.0 Raqim Web**. Model-assisted follow-ons shipped in **2.0.0**. Trained webpage facets are planned for **3.6.0**:
 
 ### Baseline and reliability (shipped 1.5.0)
 
@@ -127,7 +128,7 @@ v1.1.2 sends manuscript References to Bibliography and supports **audit from Bib
 
 ## Long-term (not scheduled)
 
-Items not given a version above. **3.0.0 Ouroboros** is now on the longer-horizon table.
+Items not given a version above. **3.4.0 Ouroboros** is now on the longer-horizon table.
 
 | Item | Notes |
 |------|-------|

@@ -16,9 +16,9 @@ Sanad GGUF files are **not bundled** in the installer. Download from Hugging Fac
 
 | Model | Model ID | VRAM (approx.) | Hugging Face |
 |-------|----------|----------------|--------------|
-| **Sanad 7B** (sole tier, EN + AR) | `nassila-sanad-7b` | Q4_K_M ~5.6 GB → Q8_0 ~9.6 GB (**Q6_K ~7.4 GB recommended default**) | [nassila-sanad-7b](https://huggingface.co/QinEmPeRoR93/nassila-sanad-7b) |
+| **Sanad 7B** (sole tier, EN + AR) | `nassila-sanad-7b` | DKL-5.6G ~6.0 GB (8 GB VRAM default) → Q8_0 ~9.6 GB (`BF16` ~18.0 GB) | [nassila-sanad-7b](https://huggingface.co/QinEmPeRoR93/nassila-sanad-7b) |
 
-Five GGUFs (`Q4_K_M` / `Q5_K_M` / `Q6_K` / `Q8_0` / `BF16`) share the same trained weights. **`Q6_K`** is the recommended default; **`Q5_K_M`** fits safely in **8 GB VRAM**; **`Q4_K_M`** is a compact fallback with reduced Arabic precision. **`Q3_K_M`** and lower are intentionally excluded because 3-bit quantization degrades Arabic grounding.
+Three GGUFs (`DKL-5.6G` / `Q8_0` / `BF16`) share the same trained weights. **`DKL-5.6G`** (`nassila-sanad-7b-dkl-5.6g.gguf`, `~6.0 GB` / `5.60 GiB`) is the bilingual ΔKL-optimized recommended default — it fits **8 GB VRAM** (with `-ctk q8_0 -ctv q8_0`) and replaces the earlier uncalibrated `Q6_K`, `Q5_K_M`, and `Q4_K_M` builds. **`Q8_0`** (`~9.6 GB`) is the max-precision tier for 12 GB+ VRAM. **`Q3_K_M`** and lower are intentionally excluded because 3-bit quantization degrades Arabic grounding.
 
 <Callout variant="info" title="Language">
 Nassila's **UI** and **Sanad 7B (FT-7L)** both support **English and Arabic** full-text claim grounding. Always verify verdicts manually before submission.
@@ -68,12 +68,12 @@ Pick the tab that matches your provider. Local tabs use the Nassila-trained Sana
 Install the **`llama.cpp` desktop app** or a recent **`llama-server`** build (`>= b13432`, with `k2-horizon` architecture support) from [ggml-org/llama.cpp releases](https://github.com/ggml-org/llama.cpp/releases).
 </Step>
 <Step title="Download a Sanad 7B GGUF">
-Download **`nassila-sanad-7b-q6_k.gguf`** (**recommended default**, `~7.4 GB`), or **`nassila-sanad-7b-q5_k_m.gguf`** (**safe 8 GB VRAM tier**, `~6.5 GB`) from Hugging Face.
+Download **`nassila-sanad-7b-dkl-5.6g.gguf`** (**recommended default & 8 GB VRAM tier**, `~6.0 GB` / `5.60 GiB` — bilingual ΔKL-optimized, replacing uncalibrated `Q6_K`/`Q5_K_M`/`Q4_K_M`), or **`nassila-sanad-7b-q8_0.gguf`** (`~9.6 GB`, 12 GB+ VRAM) from Hugging Face.
 </Step>
 <Step title="Start the local server">
-Open the GGUF and start the local server in the **llama.cpp desktop app** (default port **8080**), or run `llama-server` directly:
+Open the GGUF and start the local server in the **llama.cpp desktop app** (default port **8080**), or run `llama-server` directly (add `-ctk q8_0 -ctv q8_0` on 8 GB GPUs):
 
-<CodeBlock>llama-server -m nassila-sanad-7b-q6_k.gguf --host 127.0.0.1 --port 8080 --ctx-size 8192 --n-gpu-layers 99 --jinja -fa on</CodeBlock>
+<CodeBlock>llama-server -m nassila-sanad-7b-dkl-5.6g.gguf --host 127.0.0.1 --port 8080 --ctx-size 8192 --n-gpu-layers 99 --jinja -fa on -ctk q8_0 -ctv q8_0</CodeBlock>
 </Step>
 <Step title="Match Nassila settings">
 Preset **llama.cpp**. Base URL:
@@ -91,7 +91,7 @@ No custom chat-template workaround is needed — **Sanad 7B** embeds the `k2-hor
 
 <Steps>
 <Step title="Serve a Sanad GGUF">
-Follow [vLLM docs](https://docs.vllm.ai/en/latest/) (or another OpenAI-compatible server) to serve **`nassila-sanad-7b`** (e.g. `nassila-sanad-7b-q6_k.gguf`) for your GPU/RAM.
+Follow [vLLM docs](https://docs.vllm.ai/en/latest/) (or another OpenAI-compatible server) to serve **`nassila-sanad-7b`** (e.g. `nassila-sanad-7b-dkl-5.6g.gguf` or `nassila-sanad-7b-unquant`) for your GPU/RAM.
 </Step>
 <Step title="Note the model id">
 Your server exposes a model id string in its `/v1/models` response — copy that exactly.
@@ -164,7 +164,7 @@ Manuscript passage text is sent to **your cloud vendor** when grounding runs. Re
 |---------|-------------|
 | Connection refused | Confirm the `llama.cpp` desktop app server (or `llama-server`) is running; check base URL port (default `8080`) |
 | Model not found | Match model id to the loaded GGUF name exposed by your `llama.cpp` server (`/v1/models`) |
-| Slow or OOM | Use `Q5_K_M` (8 GB VRAM) or `Q4_K_M` (compact fallback; reduced Arabic precision) and close other GPU apps |
+| Slow or OOM | Use `nassila-sanad-7b-dkl-5.6g.gguf` (`5.60 GiB`) with `-fa on -ctk q8_0 -ctv q8_0` (8 GB VRAM) and close other GPU apps |
 | Empty grounding | Enable Sanad toggle; confirm source excerpt is not `Unavailable` |
 | Cloud test fails | Verify API key, `/v1` suffix on base URL, and model name with provider |
 
