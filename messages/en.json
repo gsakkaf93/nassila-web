@@ -81,7 +81,7 @@
     "install": "Install",
     "installSteps": "Download the installer, run Nassila Setup, and launch from the Start menu. No account required.",
     "source": "Source code",
-    "mit": "MITNC-1.0 licensed"
+    "mit": "MITNC-1.1 licensed"
   },
   "privacy": {
     "title": "Privacy",
@@ -122,7 +122,7 @@
   },
   "footer": {
     "tagline": "Verify your references. Ground your claims.",
-    "license": "MITNC-1.0 License",
+    "license": "MITNC-1.1 License",
     "training": "Local models documented in Docs"
   },
   "parse": {
