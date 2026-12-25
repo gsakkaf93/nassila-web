@@ -54,7 +54,7 @@ Nassila 1.5.0 includes a deterministic webpage resolver for web sources, preprin
 ### Import files
 
 Click **Import** in the toolbar or press **Ctrl+I**. Supported types include **`.bib`**, **`.ris`**, **`.json`** (CSL-JSON), **`.docx`**, and **`.pdf`**. For DOCX and PDF:
-- **PDF text.** Born-digital pages are read from the text layer. Scanned Arabic pages use Indra when its weights are downloaded from Settings, and the packaged Paddle adapter otherwise. Scanned English and French pages use bundled Tesseract (`eng` / `fra`). Arabic does not use Tesseract.
+- **PDF text.** Born-digital pages are read directly by native Rust `maktab-pdf`. Pages flagged by the quality gate (scanned or legacy-encoded Arabic/English pages) are rasterized by pure-Rust `hayro` and read by **Maktab OCR (Waraqa)** (Apache-2.0 ~25.8 MB Base pack, plus an optional on-demand +171 MB Layout & Tables pack in Settings).
 
 ## Reading the Output panel
 

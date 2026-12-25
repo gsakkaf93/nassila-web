@@ -1,3 +1,18 @@
+## [3.0.0] — 2026-12-25 · Nassila Native
+
+### Added
+
+- **Native Tauri v2 desktop shell & vendored `maktab-core` (Rust).** Replaces Electron and bundled Chromium with a `33 MB` standalone Windows executable, linking native Rust DOCX/PDF parsing, deterministic quality gating, citation mapping, pure-Rust `hayro` rasterization, and optional local `Q8_0` EmbeddingGemma-2 retrieval in-process.
+- **Editorial Studio UI redesign.** Crisp Alabaster (light) & Deep Obsidian (dark) palette with 15 bundled offline fonts (IBM Plex Sans + Arabic, Paper Mono, Cascadia Code Arabic), collapsible sidebar with live Document Outline, Studio tabs (*Manuscript*, *Sources table*, *Visuals & tables*), `Ctrl+K` Command Palette, and Focus Mode.
+- **Maktab OCR (Waraqa) with on-demand packs.** Settings → General now manages the ~25.8 MB Apache-2.0 **Base OCR pack** (`lines.onnx`, `v1-int8.onnx`, `english.onnx`) and the optional **on-demand +171 MB Layout & Tables pack** (`layout.onnx`, `tables.onnx`) with live download progress and one-click removal.
+- **Built-in Check for Updates.** Check GitHub Releases directly from **Help → Check for Updates…** or the **About** modal.
+
+### Removed
+
+- **Electron & legacy JS/WASM OCR stack.** Removed Electron, Mammoth, PDF.js, Tesseract.js, PaddleOCR, Indra OCR, and 279 legacy npm packages (zero `.wasm` or `pdf.worker` frontend assets).
+
+[Full history on GitHub](https://github.com/gsakkaf93/Nassila/blob/main/CHANGELOG.md)
+
 ## [2.2.0] — 2026-12-19 · Sanad Arabic
 
 ### Added

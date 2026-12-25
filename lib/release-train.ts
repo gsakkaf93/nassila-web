@@ -1,10 +1,10 @@
 /** Public release train — user-facing only. App semver ≠ Sanad SNN checkpoints. */
 
 export const CURRENT_RELEASE = {
-  version: '2.2.0',
-  codenameEn: 'Sanad Arabic',
-  codenameAr: 'سند عربي',
-  date: '2026-12-19',
+  version: '3.0.0',
+  codenameEn: 'Nassila Native',
+  codenameAr: 'ناسيلا الأصيلة',
+  date: '2026-12-25',
   workers: {
     maktabOcr: 'live',
     shahid: 'live',
@@ -23,16 +23,6 @@ export type ReleaseTrainEntry = {
 /** Upcoming / not yet shipped — user-visible focus only. */
 export const RELEASE_TRAIN: ReleaseTrainEntry[] = [
   {
-    version: '3.0.0',
-    codenameEn: 'Nassila Native',
-    codenameAr: 'ناسيلا الأصيلة',
-    status: 'planned',
-    summaryEn:
-      'Windows Tauri v2 desktop migration with a native Rust document, PDF/OCR, citation, and local semantic-retrieval engine — targeting a sub-50 MB installer and rock-solid Arabic DOCX ingest.',
-    summaryAr:
-      'الانتقال في ويندوز إلى إطار Tauri v2 ونواة Rust أصلية لمعالجة DOCX وPDF والتعرف الضوئي والاسترجاع الدلالي المحلي، في مثبّت دون 50 ميجابايت مع استيراد متقن لمستندات DOCX العربية.',
-  },
-  {
     version: '3.1.0',
     codenameEn: 'Masdar Auto',
     codenameAr: 'مصدر آلي',
@@ -42,9 +32,29 @@ export const RELEASE_TRAIN: ReleaseTrainEntry[] = [
     summaryAr:
       'استيعاب آلي لملفات PDF المستشهد بها، وبادئات بروكسي المكتبات الجامعية، وشارات توثيق الصفحة، ومطابقة Zenodo وGitHub على Tauri v2.',
   },
+  {
+    version: '3.2.0',
+    codenameEn: 'Tasnif Risk',
+    codenameAr: 'تصنيف المخاطر',
+    status: 'planned',
+    summaryEn:
+      'Retraction and correction flags, preprint-to-published resolution, and predatory-list update cadence.',
+    summaryAr:
+      'تنبيهات الأبحاث المسحوبة والمصححة، ومطابقة المسودات بالنسخ المنشورة، وتحديث دوري لقوائم المجلات المشبوهة.',
+  },
 ]
 
 export const SHIPPED_CODENAMES: ReleaseTrainEntry[] = [
+  {
+    version: '3.0.0',
+    codenameEn: 'Nassila Native',
+    codenameAr: 'ناسيلا الأصيلة',
+    status: 'shipped',
+    summaryEn:
+      'Windows Tauri v2 desktop migration with vendored native Rust maktab-core (DOCX/PDF, pure-Rust hayro rasterizer, Apache-2.0 Waraqa OCR with ~25.8 MB Base pack & optional on-demand +171 MB Layout+Tables pack), Editorial Studio UI redesign, built-in Check for Updates, and a 33 MB standalone executable.',
+    summaryAr:
+      'الانتقال في ويندوز إلى إطار Tauri v2 ونواة Rust أصلية مدمجة (maktab-core لمعالجة DOCX وPDF وتصيير hayro ومحرك Waraqa للتعرف الضوئي بحزمة أساسية ~25.8 م.ب وحزمة تخطيط وجداول اختيارية +171 م.ب عند الحاجة)، وتصميم Editorial Studio الجديد، وميزة التحقق من التحديثات، في ملف تنفيذي مستقل بحجم 33 ميجابايت.',
+  },
   {
     version: '2.2.0',
     codenameEn: 'Sanad Arabic',
@@ -256,9 +266,9 @@ export const SANAD_CHECKPOINTS: SanadCheckpoint[] = [
     tierAr: 'المستوى الوحيد · 7B (Jais-3-7B، العربية والإنجليزية)',
     modelId: 'nassila-sanad-7b',
     hfUrl: 'https://huggingface.co/QinEmPeRoR93/nassila-sanad-7b',
-    vram: '~7.4 GB (Q6_K) / ~6.5 GB (Q5_K_M)',
-    roleEn: 'Single Sanad model — FT-7L / v131; Q6_K recommended default (Q5_K_M for 8 GB VRAM)',
-    roleAr: 'نموذج سند الوحيد — FT-7L / v131؛ يُوصى بـ Q6_K افتراضيًا (وQ5_K_M لذاكرة VRAM بسعة 8 جيجابايت)',
+    vram: '~6.0 GB (DKL-5.6G, 8 GB+ VRAM) / ~9.6 GB (Q8_0)',
+    roleEn: 'Single Sanad model — FT-7L / v131; DKL-5.6G recommended default for 8 GB+ VRAM',
+    roleAr: 'نموذج سند الوحيد — FT-7L / v131؛ يُوصى بـ DKL-5.6G افتراضيًا لذاكرة VRAM بسعة 8 جيجابايت فأكثر',
   },
   {
     id: 'FT-6',
