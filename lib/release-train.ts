@@ -1,10 +1,10 @@
 /** Public release train — user-facing only. App semver ≠ Sanad SNN checkpoints. */
 
 export const CURRENT_RELEASE = {
-  version: '3.0.0',
-  codenameEn: 'Nassila Native',
-  codenameAr: 'ناسيلا الأصيلة',
-  date: '2026-12-25',
+  version: '3.0.1',
+  codenameEn: 'Native Stability & Audit Accuracy',
+  codenameAr: 'استقرار الأصيلة ودقة التدقيق',
+  date: '2026-12-26',
   workers: {
     maktabOcr: 'live',
     shahid: 'live',
@@ -24,13 +24,13 @@ export type ReleaseTrainEntry = {
 export const RELEASE_TRAIN: ReleaseTrainEntry[] = [
   {
     version: '3.1.0',
-    codenameEn: 'Masdar Auto',
-    codenameAr: 'مصدر آلي',
+    codenameEn: 'Masdar Auto + Bibliography Redesign',
+    codenameAr: 'مصدر آلي + إعادة تصميم المراجع',
     status: 'planned',
     summaryEn:
-      'Auto cited-PDF ingest, configurable library proxy prefixes, page provenance chips, and Zenodo/GitHub Resolve — built natively on Tauri v2.',
+      'Redesigned one-click Bibliography Studio flow (single smart input, unified Clean & Verify pipeline, always-visible Style & Export bar) paired with auto cited-PDF ingest, configurable library proxy prefixes, page provenance chips, and Zenodo/GitHub Resolve — built natively on Tauri v2.',
     summaryAr:
-      'استيعاب آلي لملفات PDF المستشهد بها، وبادئات بروكسي المكتبات الجامعية، وشارات توثيق الصفحة، ومطابقة Zenodo وGitHub على Tauri v2.',
+      'إعادة تصميم شاملة لقسم المراجع بتجربة سلسة بنقرة واحدة (حقل إدخال ذكي موحّد، ومسار تنظيف وتحقق مدمج، وشريط أسلوب وتصدير ظاهر دائمًا) بالتكامل مع الاستيعاب الآلي لملفات PDF المستشهد بها، وبادئات بروكسي المكتبات الجامعية، وشارات توثيق الصفحة، ومطابقة Zenodo وGitHub على Tauri v2.',
   },
   {
     version: '3.2.0',
@@ -45,6 +45,16 @@ export const RELEASE_TRAIN: ReleaseTrainEntry[] = [
 ]
 
 export const SHIPPED_CODENAMES: ReleaseTrainEntry[] = [
+  {
+    version: '3.0.1',
+    codenameEn: 'Native Stability & Audit Accuracy',
+    codenameAr: 'استقرار الأصيلة ودقة التدقيق',
+    status: 'shipped',
+    summaryEn:
+      '28 bug fixes from real-world EN/AR multi-manuscript audits: working Document Outline jump/highlight, async non-blocking Rust extraction/OCR, Tauri v2 drag-and-drop, Nassila 2.x settings migration, deterministic Sanad temperature (0.0) & /v1 URL normalization, external links in OS browser, decimal/Elsevier/Arabic bibliography header fixes, and Arabic validation localization.',
+    summaryAr:
+      '28 إصلاحًا بناءً على تدقيق فعلي لمخطوطات عربية وإنجليزية: تفعيل الانتقال والتحديد في فهرس المخطوطة، وتشغيل استخراج Rust وOCR دون تجميد الواجهة، والسحب والإفلات في Tauri v2، وترحيل إعدادات ناسيلا 2.x تلقائيًا، وضبط درجة حرارة سند على 0.0 وتوحيد روابط /v1، وفتح الروابط الخارجية في المتصفح، وتحسين عناوين المراجع العربية والرقمية، وتعريب رسائل التحقق.',
+  },
   {
     version: '3.0.0',
     codenameEn: 'Nassila Native',

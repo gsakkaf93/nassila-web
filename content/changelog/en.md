@@ -1,3 +1,14 @@
+## [3.0.1] — 2026-12-26 · Native Stability & Audit Accuracy
+
+### Fixed
+
+- **Document Outline & Tauri v2 polish.** Clicking any heading in the Manuscript Document Outline now highlights and scrolls accurately to wrapped prose (EN & AR). Fixed Manuscript drag-and-drop in Tauri v2, routed external HTTPS links to your default browser, fixed `Sanad 7B` header popover clipping, wired `More → Duplicates` and `References → Select Style`, and fixed `Export plain text (.txt)` with a clean fallback when no style is selected.
+- **Rust backend & 2.x upgrade hardening.** Made all heavy DOCX/PDF/OCR/embedding Rust IPC commands asynchronous so the window never freezes during scanned-PDF OCR; closed a source-artifact allowlist gap; normalized `/v1` Sanad base URLs and set deterministic `temperature: 0.0`; added automatic one-time migration from Nassila 2.x `%APPDATA%\Nassila` user data into `~/.nassila`.
+- **Higher EN & AR citation & grounding accuracy.** Filtered author-affiliation `<sup>1</sup>`, year ranges `(2022–2026)`, and location-year phrases (`in Taiz (2017)`); added support for decimal subsection reference headers (`6.2 References`), Elsevier inline `**References** [1]`, Arabic `لائحة المصادر والمراجع` with preserved category subheadings, and scientific abbreviations (`E. coli`, `spp.`).
+- **Arabic RTL & UI cleanup.** Localized citation validation messages in Arabic, cleared stale footer status on Undo/Clear, removed duplicate Manuscript word counts, and removed stale `Raqim`/`Masdar` UI labels.
+
+[Full history on GitHub](https://github.com/gsakkaf93/Nassila/blob/main/CHANGELOG.md)
+
 ## [3.0.0] — 2026-12-25 · Nassila Native
 
 ### Added
