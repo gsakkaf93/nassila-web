@@ -1,3 +1,19 @@
+## [3.1.0] — 2026-12-27 · Masdar Auto + Bibliography Redesign
+
+### Added
+
+- **Redesigned one-click Bibliography Studio.** Replaces the permanent 50/50 split with a **Single Smart Input** (auto-detecting DOIs, PMIDs, PMCIDs, arXiv IDs, URLs, BibTeX/RIS/CSL-JSON, or plain text), a 1-click **Clean & Verify** pipeline (duplicates, autocorrect, missing DOIs, and registry checks while keeping DOI↔title conflicts manual-only), and an always-visible **Style & Export Bar** with quick style chips, live **Formatted Preview**, and **Copy formatted**.
+- **Masdar Auto & configurable library proxy prefixes.** Automatically fetches legally open cited PDFs via Europe PMC, OpenAlex, arXiv, and Unpaywall with local SHA-256 text caching, and supports optional HTTPS institutional library proxy prefixes (with automatic SSO login-wall detection and 1-click **Open via Library Proxy ↗** in your default browser — no passwords or embedded login webview).
+- **Page provenance chips.** Surfaces manuscript page counts and OCR scan coverage in the editor and evidence summary, plus `MS p. N`, `Source p. N`, and extraction-tier chips across the Sources Table and Evidence Inspector.
+- **Zenodo & GitHub Resolve.** Adds Zenodo record/DOI/search lookup and GitHub repository/release/`CITATION.cff` resolution with `Dataset`, `Model card`, and `Software release` classification (confirm-before-apply).
+- **Zero-copy local AI linking & live engine release check.** Lets users who already have `llama-server` (CUDA/Vulkan/CPU) or GGUF models link them in place via **Scan existing folder…** or **Locate file…** without re-downloading ~6 GB, checks the latest `llama.cpp` release automatically on startup, and labels the grounding slot cleanly as **Sanad 7B**.
+
+### Fixed
+
+- **Desktop icon & favicon parity + leaner native installers.** Re-encoded `icon.ico` with Win32-compatible DIB frames, wired HTML favicons, added an NSIS shell icon-cache refresh hook on upgrade, removed the duplicate upper **Upload manuscript…** button, and enabled LTO + stripped release builds (`~8.98 MiB` NSIS setup).
+
+[Full history on GitHub](https://github.com/gsakkaf93/Nassila/blob/main/CHANGELOG.md)
+
 ## [3.0.3] — 2026-12-26 · Zero-Setup Local AI & In-App Updates
 
 ### Added

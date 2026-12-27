@@ -8,7 +8,7 @@ This page lists **user-visible** planned work and known gaps. It does not cover 
 
 ## Current release
 
-**Nassila 3.0.3 · Zero-Setup Local AI & In-App Updates** — Built on **3.0.0 Nassila Native** (Windows Tauri v2 + vendored Rust `maktab-core` with DOCX/PDF, `hayro` rasterization, Apache-2.0 Waraqa OCR, native `maktab-cite` UTF-16 spans, and `maktab-embed` retrieval). Adds **one-click Managed Local AI** (`llama.cpp` + bilingual Sanad 7B `DKL-5.6G` + CPU EmbeddingGemma Dual-Process Split), **Ed25519-signed in-app updates** for NSIS/MSI installs, and clean Markdown release notes inside **About Nassila**. See [Changelog](/changelog).
+**Nassila 3.1.0 · Masdar Auto + Bibliography Redesign** — Pairs a redesigned one-click **Bibliography Studio** (Single Smart Input, **Clean & Verify** pipeline, always-visible **Style & Export Bar**, Formatted Preview) with **Masdar Auto** (zero-config OA cited-PDF ingest via OpenAlex/arXiv/Unpaywall + HTTPS library proxy prefixes), **`maktab-ir` page provenance chips**, **Zenodo & GitHub (`CITATION.cff`) Resolve**, full Nib-Ouroboros desktop/favicon icon parity, and zero-copy local AI model & engine linking/folder scan. See [Changelog](/changelog).
 
 ## Release train (planned)
 
@@ -16,11 +16,11 @@ App versions use **worker-themed codenames**. Suggested near-term cuts (not date
 
 | Version | Codename | Focus |
 |---------|----------|--------|
-| **3.1.0** | **Masdar Auto + Bibliography Redesign** | Redesigned one-click Bibliography Studio flow paired with auto cited-PDF ingest, configurable library proxy prefixes, page provenance chips, and Zenodo/GitHub Resolve — built natively on Tauri v2 |
+| **3.2.0** | **Tasnif Risk** | Retraction/correction flags; preprint→published version; predatory-list cadence |
 
-**Recommended cut order:** **3.0.3 Zero-Setup Local AI** (shipped) → **3.1.0 Masdar Auto + Bibliography Redesign** → **3.2.0 Tasnif Risk** → **3.3.0 Projects Ledger** → **3.4.0 Ouroboros**.
+**Recommended cut order:** **3.1.0 Masdar Auto + Bibliography Redesign** (implemented) → **3.2.0 Tasnif Risk** → **3.3.0 Projects Ledger** → **3.4.0 Ouroboros**.
 
-> **Nassila 3.0.3 Native**, **Managed Local AI**, and **Sanad 7B (FT-7L, EN + AR)** are live — zero Electron or Chromium bundle.
+> **Nassila 3.1.0 Native**, **Managed Local AI (with zero-copy existing-file linking)**, and **Sanad 7B (FT-7L, EN + AR)** are live — zero Electron or Chromium bundle.
 
 ### 3.1.0 — Masdar Auto + Bibliography Redesign
 

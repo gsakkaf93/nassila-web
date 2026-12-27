@@ -1,10 +1,10 @@
 /** Public release train — user-facing only. App semver ≠ Sanad SNN checkpoints. */
 
 export const CURRENT_RELEASE = {
-  version: '3.0.3',
-  codenameEn: 'Zero-Setup Local AI & In-App Updates',
-  codenameAr: 'الذكاء المحلي المُدار والتحديث التلقائي',
-  date: '2026-12-26',
+  version: '3.1.0',
+  codenameEn: 'Masdar Auto + Bibliography Redesign',
+  codenameAr: 'مصدر آلي + إعادة تصميم المراجع',
+  date: '2026-12-27',
   workers: {
     maktabOcr: 'live',
     shahid: 'live',
@@ -23,16 +23,6 @@ export type ReleaseTrainEntry = {
 /** Upcoming / not yet shipped — user-visible focus only. */
 export const RELEASE_TRAIN: ReleaseTrainEntry[] = [
   {
-    version: '3.1.0',
-    codenameEn: 'Masdar Auto + Bibliography Redesign',
-    codenameAr: 'مصدر آلي + إعادة تصميم المراجع',
-    status: 'planned',
-    summaryEn:
-      'Redesigned one-click Bibliography Studio flow (single smart input, unified Clean & Verify pipeline, always-visible Style & Export bar) paired with auto cited-PDF ingest, configurable library proxy prefixes, page provenance chips, and Zenodo/GitHub Resolve — built natively on Tauri v2.',
-    summaryAr:
-      'إعادة تصميم شاملة لقسم المراجع بتجربة سلسة بنقرة واحدة (حقل إدخال ذكي موحّد، ومسار تنظيف وتحقق مدمج، وشريط أسلوب وتصدير ظاهر دائمًا) بالتكامل مع الاستيعاب الآلي لملفات PDF المستشهد بها، وبادئات بروكسي المكتبات الجامعية، وشارات توثيق الصفحة، ومطابقة Zenodo وGitHub على Tauri v2.',
-  },
-  {
     version: '3.2.0',
     codenameEn: 'Tasnif Risk',
     codenameAr: 'تصنيف المخاطر',
@@ -45,6 +35,16 @@ export const RELEASE_TRAIN: ReleaseTrainEntry[] = [
 ]
 
 export const SHIPPED_CODENAMES: ReleaseTrainEntry[] = [
+  {
+    version: '3.1.0',
+    codenameEn: 'Masdar Auto + Bibliography Redesign',
+    codenameAr: 'مصدر آلي + إعادة تصميم المراجع',
+    status: 'shipped',
+    summaryEn:
+      'Redesigned one-click Bibliography Studio (Smart Input, Clean & Verify pipeline, Style & Export Bar, Formatted Preview), zero-config OA cited-PDF ingest with HTTPS library proxy prefixes, maktab-ir page provenance chips, Zenodo/GitHub Resolve, Nib-Ouroboros desktop/favicon icon parity, and zero-copy local AI model & engine linking.',
+    summaryAr:
+      'استوديو المراجع المعاد تصميمه بنقرة واحدة (حقل إدخال ذكي، ومسار تنظيف وتدقيق موحّد، وشريط نمط وتصدير، ومعاينة منسّقة)، وجلب آلي لملفات PDF المفتوحة مع بادئات بروكسي المكتبات الجامعية، وشارات توثيق الصفحة، ومطابقة Zenodo وGitHub، وتوحيد أيقونة ناسيلا، وربط ملفات الذكاء المحلي الموجودة دون نسخ.',
+  },
   {
     version: '3.0.3',
     codenameEn: 'Zero-Setup Local AI & In-App Updates',

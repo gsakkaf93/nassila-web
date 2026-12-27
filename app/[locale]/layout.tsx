@@ -1,4 +1,5 @@
-import { Amiri, Aref_Ruqaa, EB_Garamond, IBM_Plex_Sans, IBM_Plex_Sans_Arabic } from 'next/font/google'
+import { Aref_Ruqaa, EB_Garamond, IBM_Plex_Sans, IBM_Plex_Sans_Arabic, Markazi_Text } from 'next/font/google'
+import localFont from 'next/font/local'
 import { NextIntlClientProvider } from 'next-intl'
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server'
 import { cookies } from 'next/headers'
@@ -29,10 +30,21 @@ const ebGaramond = EB_Garamond({
   weight: ['400', '500', '600', '700'],
 })
 
-const amiri = Amiri({
+const markaziText = Markazi_Text({
   subsets: ['arabic', 'latin'],
-  variable: '--font-amiri',
-  weight: ['400', '700'],
+  variable: '--font-markazi',
+  weight: ['400', '500', '600', '700'],
+})
+
+const nebrasSerif = localFont({
+  src: [
+    { path: '../fonts/NebrasSerif-Regular.woff2', weight: '400', style: 'normal' },
+    { path: '../fonts/NebrasSerif-Medium.woff2', weight: '500', style: 'normal' },
+    { path: '../fonts/NebrasSerif-SemiBold.woff2', weight: '600', style: 'normal' },
+    { path: '../fonts/NebrasSerif-Bold.woff2', weight: '700', style: 'normal' },
+  ],
+  variable: '--font-nebras',
+  display: 'swap',
 })
 
 const arefRuqaa = Aref_Ruqaa({
@@ -90,7 +102,7 @@ export default async function LocaleLayout({ children, params }: Props) {
     <html
       lang={locale}
       dir={dir}
-      className={`${ibmPlex.variable} ${ibmPlexArabic.variable} ${ebGaramond.variable} ${amiri.variable} ${arefRuqaa.variable} h-full${themeClass ? ` ${themeClass}` : ''}`}
+      className={`${ibmPlex.variable} ${ibmPlexArabic.variable} ${ebGaramond.variable} ${markaziText.variable} ${nebrasSerif.variable} ${arefRuqaa.variable} h-full${themeClass ? ` ${themeClass}` : ''}`}
       suppressHydrationWarning
     >
       <body
