@@ -1,3 +1,13 @@
+## [3.1.1] — 2026-12-28 · RIS Export Page-Range Fix
+
+### Fixed
+
+- **RIS export page ranges & single-page records ([#1](https://github.com/gsakkaf93/Nassila/issues/1), [PR #2](https://github.com/gsakkaf93/Nassila/pull/2)).** Handled BibTeX-style double-hyphen (`--`) page ranges alongside `-`, `–`, and `—` when splitting `SP`/`EP`, preserved single pages and compound page lists (e.g. `10-12, 16-18`, `11-12; 16`) intact in `SP` instead of truncating, and added a `page-first` fallback when `page` is absent so standalone `SP` records survive RIS round-trip export.
+
+### Acknowledgements
+
+- Special thanks to **[@AlanQiang0418](https://github.com/AlanQiang0418)** for reporting [#1](https://github.com/gsakkaf93/Nassila/issues/1) and contributing the tested fix and regression cases!
+
 ## [3.1.0] — 2026-12-27 · Masdar Auto + Bibliography Redesign
 
 ### Added

@@ -1,10 +1,10 @@
 /** Public release train — user-facing only. App semver ≠ Sanad SNN checkpoints. */
 
 export const CURRENT_RELEASE = {
-  version: '3.1.0',
-  codenameEn: 'Masdar Auto + Bibliography Redesign',
-  codenameAr: 'مصدر آلي + إعادة تصميم المراجع',
-  date: '2026-12-27',
+  version: '3.1.1',
+  codenameEn: 'RIS Export Page-Range Fix',
+  codenameAr: 'إصلاح نطاقات الصفحات في تصدير RIS',
+  date: '2026-12-28',
   workers: {
     maktabOcr: 'live',
     shahid: 'live',
@@ -35,6 +35,16 @@ export const RELEASE_TRAIN: ReleaseTrainEntry[] = [
 ]
 
 export const SHIPPED_CODENAMES: ReleaseTrainEntry[] = [
+  {
+    version: '3.1.1',
+    codenameEn: 'RIS Export Page-Range Fix',
+    codenameAr: 'إصلاح نطاقات الصفحات في تصدير RIS',
+    status: 'shipped',
+    summaryEn:
+      'Preserves BibTeX double-hyphen (--) page ranges, single-page values, compound page lists, and standalone page-first (SP) records during RIS export — with special thanks to @AlanQiang0418 for reporting #1 and contributing the tested fix in PR #2.',
+    summaryAr:
+      'الحفاظ على نطاقات الصفحات ذات الشرطتين (--) والصفحات المفردة والقوائم المركّبة وحقل page-first (SP) عند تصدير RIS — مع شكر خاص للمساهم @AlanQiang0418 على الإبلاغ عن المشكلة #1 وتقديم الإصلاح المختبَر في طلب الدمج #2.',
+  },
   {
     version: '3.1.0',
     codenameEn: 'Masdar Auto + Bibliography Redesign',

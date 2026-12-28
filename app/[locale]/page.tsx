@@ -1,4 +1,5 @@
 import { setRequestLocale } from 'next-intl/server'
+import { AppShowreel } from '@/components/home/app-showreel'
 import { FeatureStrip } from '@/components/home/feature-strip'
 import { HeroSplash } from '@/components/home/hero-splash'
 import { OuroborosScroll } from '@/components/home/ouroboros-scroll'
@@ -15,6 +16,7 @@ export default async function HomePage({ params }: Props) {
   return (
     <>
       <HeroSplash />
+      <AppShowreel />
       <OuroborosScroll />
       <SevenBrothersBand />
       <TryCitationDemo />

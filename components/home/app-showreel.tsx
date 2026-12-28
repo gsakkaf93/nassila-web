@@ -1,104 +1,85 @@
 'use client'
 
-import Image from 'next/image'
 import { useLocale } from 'next-intl'
-import { useEffect, useState, useSyncExternalStore } from 'react'
+import { useRef, useState } from 'react'
 
-const SHOWREEL_POSTER = '/media/banner.png'
-
-const SHOWREEL_VIDEO = {
-  en: '/media/showreel.mp4',
-  ar: '/media/ar/ar-showreel.mp4',
-}
-
-const FRAMES = [
-  {
-    en: '/media/ui-verify.png',
-    ar: '/media/ar/ui-verify.png',
-    alt: 'Nassila bibliography workspace with verify status',
-    altAr: 'مساحة عمل المراجع في ناسيلا مع حالة التحقق',
-  },
-  {
-    en: '/media/ui-manuscript.png',
-    ar: '/media/ar/ui-manuscript.png',
-    alt: 'Manuscript Ouroboros loop audit view',
-    altAr: 'عرض تدقيق حلقة المخطوطة',
-  },
-  {
-    en: '/media/ui-import.png',
-    ar: '/media/ar/ui-import.png',
-    alt: 'Import references into Nassila',
-    altAr: 'استيراد المراجع إلى ناسيلا',
-  },
-]
-
-function subscribeReducedMotion(cb: () => void) {
-  const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
-  mq.addEventListener('change', cb)
-  return () => mq.removeEventListener('change', cb)
-}
-
-function getReducedMotion() {
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
-}
+const SHOWREEL_VIDEO = '/media/showreel.mp4'
+const SHOWREEL_POSTER = '/media/showreel-poster.jpg'
 
 export function AppShowreel() {
   const locale = useLocale()
   const isArabic = locale === 'ar'
-  const frames = isArabic
-    ? FRAMES.map((f) => ({ src: f.ar, alt: f.altAr }))
-    : FRAMES.map((f) => ({ src: f.en, alt: f.alt }))
-  const [index, setIndex] = useState(0)
-  const [videoFailed, setVideoFailed] = useState(false)
-  const reduceMotion = useSyncExternalStore(subscribeReducedMotion, getReducedMotion, () => false)
+  const videoRef = useRef<HTMLVideoElement>(null)
+  const [started, setStarted] = useState(false)
 
-  useEffect(() => {
-    if (reduceMotion || !videoFailed) return
-    const id = window.setInterval(() => {
-      setIndex((i) => (i + 1) % FRAMES.length)
-    }, 4500)
-    return () => window.clearInterval(id)
-  }, [reduceMotion, videoFailed])
-
-  const useVideo = !reduceMotion && !videoFailed
+  function handlePlay() {
+    setStarted(true)
+    const el = videoRef.current
+    if (el) {
+      el.play().catch(() => {})
+    }
+  }
 
   return (
-    <div className="overflow-hidden rounded-lg border border-border bg-card shadow-sm">
-      <div className="flex items-center gap-2 border-b border-border bg-muted/60 px-3 py-2">
-        <span className="h-2.5 w-2.5 rounded-full bg-destructive/80" />
-        <span className="h-2.5 w-2.5 rounded-full bg-amber-500/80" />
-        <span className="h-2.5 w-2.5 rounded-full bg-primary/80" />
-        <span className="ms-2 text-xs text-muted-foreground">Nassila</span>
+    <section
+      id="showcase"
+      className="border-b border-border bg-background py-16 md:py-24"
+    >
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="mb-8 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-primary">
+              {isArabic ? 'عرض مرئي · 60 ثانية' : '60-SECOND SHOWCASE · NASSILA 3.1'}
+            </p>
+            <h2 className="mt-2 font-serif text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+              {isArabic
+                ? 'شاهد ناسيلا في العمل'
+                : 'See Nassila in sixty seconds'}
+            </h2>
+          </div>
+          <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
+            {isArabic
+              ? 'تدقيق الادعاءات محليًا عبر سند 7B، دعم أصيل للعربية RTL، وتنظيف قائمة المراجع بنقرة واحدة — دون رفع حرف واحد إلى السحابة.'
+              : 'Local Sanad 7B claim grounding, native Arabic RTL + Waraqa OCR, and one-click Bibliography Studio — with zero cloud uploads.'}
+          </p>
+        </div>
+
+        <div className="relative overflow-hidden rounded-xl border border-border/80 bg-[#0a0b0f] shadow-2xl">
+          <div className="relative aspect-video w-full">
+            <video
+              ref={videoRef}
+              className="h-full w-full object-cover"
+              controls={started}
+              playsInline
+              preload="metadata"
+              poster={SHOWREEL_POSTER}
+              onPlay={() => setStarted(true)}
+            >
+              <source src={SHOWREEL_VIDEO} type="video/mp4" />
+            </video>
+
+            {!started && (
+              <button
+                type="button"
+                onClick={handlePlay}
+                aria-label={isArabic ? 'تشغيل العرض المرئي لناسيلا' : 'Play Nassila showcase video'}
+                className="group absolute inset-0 flex items-center justify-center bg-black/25 transition-colors hover:bg-black/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              >
+                <span className="flex h-20 w-20 items-center justify-center rounded-full border border-primary/60 bg-[#101216]/90 text-primary shadow-xl backdrop-blur-sm transition-transform duration-200 group-hover:scale-105 group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    className="ms-1 h-8 w-8"
+                  >
+                    <path d="M8 5.14v14l11-7-11-7z" />
+                  </svg>
+                </span>
+              </button>
+            )}
+          </div>
+        </div>
       </div>
-      <div className="relative aspect-[16/10] bg-background">
-        {useVideo ? (
-          <video
-            className="h-full w-full object-cover object-top"
-            autoPlay
-            loop
-            muted
-            playsInline
-            poster={SHOWREEL_POSTER}
-            onError={() => setVideoFailed(true)}
-          >
-            <source src={isArabic ? SHOWREEL_VIDEO.ar : SHOWREEL_VIDEO.en} type="video/mp4" />
-          </video>
-        ) : (
-          frames.map((f, i) => (
-            <Image
-              key={f.src}
-              src={f.src}
-              alt={f.alt}
-              fill
-              className={`object-cover object-top transition-opacity duration-700 ${
-                i === index ? 'opacity-100' : 'opacity-0'
-              }`}
-              priority={i === 0}
-              sizes="(max-width: 768px) 100vw, 720px"
-            />
-          ))
-        )}
-      </div>
-    </div>
+    </section>
   )
 }
