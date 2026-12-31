@@ -1,10 +1,10 @@
 /** Public release train — user-facing only. App semver ≠ Sanad SNN checkpoints. */
 
 export const CURRENT_RELEASE = {
-  version: '3.1.1',
-  codenameEn: 'RIS Export Page-Range Fix',
-  codenameAr: 'إصلاح نطاقات الصفحات في تصدير RIS',
-  date: '2026-12-28',
+  version: '3.2.0',
+  codenameEn: 'Tasnif Risk & Bibliography Fetch Overhaul',
+  codenameAr: 'تصنيف المخاطر وتطوير جلب المراجع',
+  date: '2026-12-31',
   workers: {
     maktabOcr: 'live',
     shahid: 'live',
@@ -23,18 +23,28 @@ export type ReleaseTrainEntry = {
 /** Upcoming / not yet shipped — user-visible focus only. */
 export const RELEASE_TRAIN: ReleaseTrainEntry[] = [
   {
-    version: '3.2.0',
-    codenameEn: 'Tasnif Risk',
-    codenameAr: 'تصنيف المخاطر',
+    version: '3.3.0',
+    codenameEn: 'Projects Ledger',
+    codenameAr: 'سجل المشروع',
     status: 'planned',
     summaryEn:
-      'Retraction and correction flags, preprint-to-published resolution, and predatory-list update cadence.',
+      'Project action log, unified New Session clear semantics, crash-safe autosave journal, and first-run checklist.',
     summaryAr:
-      'تنبيهات الأبحاث المسحوبة والمصححة، ومطابقة المسودات بالنسخ المنشورة، وتحديث دوري لقوائم المجلات المشبوهة.',
+      'سجل إجراءات المشروع، وتوحيد دلالات الجلسة الجديدة، وحفظ تلقائي آمن للاستعادة، وقائمة بدء سريعة.',
   },
 ]
 
 export const SHIPPED_CODENAMES: ReleaseTrainEntry[] = [
+  {
+    version: '3.2.0',
+    codenameEn: 'Tasnif Risk & Bibliography Fetch Overhaul',
+    codenameAr: 'تصنيف المخاطر وتطوير جلب المراجع',
+    status: 'shipped',
+    summaryEn:
+      'Deterministic Tasnif Risk signals (combined Crossref + OpenAlex retraction, expression-of-concern, and correction notices; confirm-before-apply preprint-to-published upgrades; citation currency, self-citation, and venue concentration; predatory-list freshness cadence) paired with a Crossref-first Bibliography Fetch overhaul, Arabic Unicode matching, hardened HTTP/Masdar Auto resilience, and Rust maktab-cite PDF extraction fixes.',
+    summaryAr:
+      'إشارات تصنيف المخاطر الحتمية (تنبيهات الأبحاث المسحوبة والمُعرب عن القلق بشأنها والمصحَّحة من Crossref وOpenAlex، واقتراح ترقية المسودات إلى نسخها المنشورة بعد تأكيد الباحث، وإحصاءات حداثة المراجع ونسبة الاستشهاد الذاتي وتركّز الدوريات، وتتبّع حداثة قوائم المجلات المشبوهة)، إلى جانب إعادة بناء شاملة لمحرك جلب المراجع ومطابقة العربية وتقوية استخراج قوائم مراجع PDF في maktab-cite.',
+  },
   {
     version: '3.1.1',
     codenameEn: 'RIS Export Page-Range Fix',
